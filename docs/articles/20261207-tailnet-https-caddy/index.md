@@ -73,15 +73,19 @@ A レコードはホスト名に IPv4 アドレスを対応付けるレコード
 
 ブラウザで `https://ongaku.example.com` を開いたときの流れは次のとおりです。
 
-```text
-[端末]                          [Cloudflare DNS]        [自宅サーバ]
- 1. ongaku.example.com は？ ───→
-                            ←─── 100.x.y.z
- 2. 100.x.y.z:443 へ接続
-    └ 端末の Tailscale が tailnet 宛てと判断し、
-      WireGuard で暗号化して自宅サーバへ送る ─────────→ Caddy :443
-                                                          ├ TLS を終端する
-                                                          └ 127.0.0.1:9180 (Feishin) へ転送
+```mermaid
+sequenceDiagram
+    participant T as 端末 (Tailscale あり)
+    participant DNS as Cloudflare DNS
+    participant C as 自宅サーバの Caddy (:443)
+    participant F as Feishin (127.0.0.1:9180)
+    T->>DNS: ongaku.example.com の A レコードを問い合わせる
+    DNS-->>T: 100.x.y.z
+    T->>C: 100.x.y.z:443 へ接続する (Tailscale が WireGuard で暗号化して送る)
+    Note over C: ongaku.example.com の証明書で TLS を終端する
+    C->>F: リクエストを転送する
+    F-->>C: レスポンス
+    C-->>T: レスポンス
 ```
 
 1. 名前解決で `100.x.y.z` が返ります。Cloudflare の役割はここまでで、通信の中身は Cloudflare を通りません。
