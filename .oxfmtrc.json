@@ -1,10 +1,4 @@
 {
   "printWidth": 80,
-  "ignorePatterns": [
-    "_site",
-    "_cache",
-    "node_modules",
-    "package-lock.json",
-    "docs/**/*.md"
-  ]
+  "ignorePatterns": ["node_modules", "package-lock.json", "docs/**/*.md"]
 }
