@@ -4,21 +4,21 @@ createdAt: "2021-04-15T00:00:00+09:00"
 
 # Music Player Daemon を導入しました
 
-PC で音楽をきいています。
+PC で音楽をきいている。
 
-いままでは [foobar2000](https://www.foobar2000.org/) をつかっていたのですが、なんとなく CLI でやっていきをしたいとおもったので [mpd](https://www.musicpd.org/) と [mpc](https://www.musicpd.org/clients/mpc/) を導入することにしました。
+いままでは [foobar2000](https://www.foobar2000.org/) をつかっていたのだが、なんとなく CLI でやっていきをしたいとおもったので [mpd](https://www.musicpd.org/) と [mpc](https://www.musicpd.org/clients/mpc/) を導入することにした。
 
 ## 環境
 
-Windows 10 Pro 64bit です。
+Windows 10 Pro 64bit だ。
 
 ## mpd のインストール
 
-[Windows のバイナリが配布されている](https://www.musicpd.org/download/win32/)ので、これをそのまま使用しました。ついでに、[scoop でインストールできるように](https://github.com/ansanloms/scoop-ansanloms/blob/master/bucket/mpd.json)しました。
+[Windows のバイナリが配布されている](https://www.musicpd.org/download/win32/) ので、これをそのまま使用した。ついでに、[scoop でインストールできるように](https://github.com/ansanloms/scoop-ansanloms/blob/master/bucket/mpd.json) した。
 
 ## mpd の設定
 
-`%LOCALAPPDATA%\mpd\mpd.conf` に配置します。
+`%LOCALAPPDATA%\mpd\mpd.conf` に配置する。
 
 ```ini:mpd.conf
 # ファイルの場所
@@ -34,20 +34,20 @@ db_file             "G:/music/mpd/mpd.db"
 log_file            "C:/logs/mpd/mpd.log"
 ```
 
-とりあえず起動することを確認しました。
+とりあえず起動することを確認した。
 
 ## mpc の設定
 
 mpc は Windows
-のバイナリを配布していないので、[ソースコードからビルド](https://github.com/MusicPlayerDaemon/mpc)してみました。ただマルチバイト文字が化けてしまいました。
+のバイナリを配布していないので、[ソースコードからビルド](https://github.com/MusicPlayerDaemon/mpc) してみた。ただマルチバイト文字が化けてしまった。
 
-Windows 上で mpc を用意するのは諦めて wsl (Ubutu)上に mpc をインストールすることにしました。
+Windows 上で mpc を用意するのは諦めて wsl (Ubutu)上に mpc をインストールすることにした。
 
 ```txt
 sudo apt-get install mpc
 ```
 
-Windows 上から使用しても問題なさそうです。
+Windows 上から使用しても問題なさそうだ。
 
 ```txt
 $ wsl mpc list album | grep 日本合唱曲全集
@@ -77,8 +77,8 @@ $ wsl mpc play
 volume: n/a   repeat: on    random: on    single: off   consume: off
 ```
 
-問題なく再生できました。よかったですね。
+問題なく再生できた。よかったね。
 
 ## おわり
 
-普段はクラシックを聴くんですけど、クラシックのアルバムってアルバム名に作曲者、曲名、アーティストまではいっているので `mpc listall` から grep やっていきができてよいってふとおもいました。
+普段はクラシックを聴くんだけど、クラシックのアルバムってアルバム名に作曲者、曲名、アーティストまではいっているので `mpc listall` から grep やっていきができてよいってふとおもった。

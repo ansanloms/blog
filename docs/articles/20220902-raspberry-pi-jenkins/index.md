@@ -14,7 +14,7 @@ sudo apt install default-jdk
 
 <https://www.jenkins.io/doc/book/installing/linux/#debianubuntu>
 
-毎週リリース版でやっていきます。
+毎週リリース版でやっていく。
 
 ```bash
 curl -fsSL https://pkg.jenkins.io/debian/jenkins.io.key | sudo tee \
@@ -28,26 +28,26 @@ sudo apt install jenkins
 
 ## 実行ユーザの変更
 
-関連するファイルやディレクトリの権限を変更します。
+関連するファイルやディレクトリの権限を変更する。
 
 ```bash
 sudo chown -R ansanloms:ansanloms /var/lib/jenkins /var/log/jenkins /var/cache/jenkins
 ```
 
-systemctl での実行ユーザを変更します。
+systemctl での実行ユーザを変更する。
 
 ```bash
 sudo vim /lib/systemd/system/jenkins.service
 ```
 
-`User` / `Group` を変更します。
+`User` / `Group` を変更する。
 
 ```ini:/lib/systemd/system/jenkins.service
 User=ansanloms
 Group=ansanloms
 ```
 
-リロードし、起動します。
+リロードし、起動する。
 
 ```bash
 sudo systemctl daemon-reload

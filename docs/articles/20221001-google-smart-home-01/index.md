@@ -4,21 +4,21 @@ createdAt: "2022-10-01T00:00:00+09:00"
 
 # Google Home から自前のスマートリモコンを操作しました - 01. プロジェクト構築
 
-[このまえ](../20220924-raspberry-pi-smart-remote-controller/index.md)作ったリモコンを Google Home から操作できるようにします。
+[このまえ](../20220924-raspberry-pi-smart-remote-controller/index.md) 作ったリモコンを Google Home から操作できるようにする。
 
-触ったことがない firebase の素振りも兼ねています。
+触ったことがない firebase の素振りも兼ねている。
 
 ## 構成概要
 
-[Smart Home platform](https://developers.google.com/assistant/smarthome/overview) を構築して、そこで Raspberry PI 上に構築した自前のスマートリモコンを操作します。
+[Smart Home platform](https://developers.google.com/assistant/smarthome/overview) を構築して、そこで Raspberry PI 上に構築した自前のスマートリモコンを操作する。
 
-Google Home から Google Assistant を介して Raspberry PI 上に構築した自前のスマートリモコンを操作できるようにします。
+Google Home から Google Assistant を介して Raspberry PI 上に構築した自前のスマートリモコンを操作できるようにする。
 
 ## スマートホームのアクションを作成
 
 <https://developers.google.com/assistant/smarthome/develop/create>
 
-[Actions Console](https://console.actions.google.com/) にアクセスし、 New Project から Actions プロジェクトを作成します。
+[Actions Console](https://console.actions.google.com/) にアクセスし、 New Project から Actions プロジェクトを作成する。
 
 |                                   | 値                   |
 | :-------------------------------- | :------------------- |
@@ -28,19 +28,19 @@ Google Home から Google Assistant を介して Raspberry PI 上に構築した
 
 ![Create Action project](./actions-console-create-project.png)
 
-`What kind of Action do you want to build?` の画面にて Smart Home を選択して Start Building を押下します。
+`What kind of Action do you want to build?` の画面にて Smart Home を選択して Start Building を押下する。
 
 ![Get started](./actions-console-get-started.png)
 
-ここまで実施すると Actions Console にプロジェクトができていると同時に、 [Firebase console](https://console.firebase.google.com/) 上にもプロジェクトができているはずです。
+ここまで実施すると Actions Console にプロジェクトができていると同時に、 [Firebase console](https://console.firebase.google.com/) 上にもプロジェクトができているはずだ。
 
 ![Get started](./firebase-console-project.png)
 
 ## Firebase cli のインストール
 
-Node.js と Firebase cli をインストールしておきます。
+Node.js と Firebase cli をインストールしておく。
 
-Node.js のバージョン管理には [Volta](https://volta.sh/) を利用しています。
+Node.js のバージョン管理には [Volta](https://volta.sh/) を利用している。
 
 ```bash
 winget install Volta.Volta
@@ -58,7 +58,7 @@ v16.17.1
 11.14.2
 ```
 
-Google の開発アカウントでログインしておきます。
+Google の開発アカウントでログインしておく。
 
 ```bash
 firebase login
@@ -66,24 +66,24 @@ firebase login
 
 ## スマートホーム操作アプリの構築
 
-スマートホーム操作のもろもろはこの Firebase プロジェクト上に構築していきます。
+スマートホーム操作のもろもろはこの Firebase プロジェクト上に構築していく。
 
 ### Firebase プロジェクトの初期化
 
-プロジェクトの作業ディレクトリを作成します。
+プロジェクトの作業ディレクトリを作成する。
 
 ```bash
 mkdir smart-home
 cd smart-home
 ```
 
-Firebase プロジェクトを作成します。
+Firebase プロジェクトを作成する。
 
 ```bash
 firebase init
 ```
 
-やっていきます。
+やっていく。
 
 ```txt
 > firebase init
@@ -105,7 +105,7 @@ Before we get started, keep in mind:
 ? Are you ready to proceed? (Y/n)
 ```
 
-Firebase 機能は一旦確実に使う Functions のみ選択します。必要になったら `firebase use --add` で追加していくかんじで。
+Firebase 機能は一旦確実に使う Functions のみ選択する。必要になったら `firebase use --add` で追加していくかんじで。
 
 ```txt
 ? Which Firebase features do you want to set up for this directory? Press Space to select features, then Enter to confirm your choices. (Press <space> to select, <a> to toggle all,
@@ -120,7 +120,7 @@ Firebase 機能は一旦確実に使う Functions のみ選択します。必要
 (Move up and down to reveal more choices)
 ```
 
-Actions Console でプロジェクトを作成した際に同時に作成された Firebase プロジェクトがあるので、それに関連付けます。
+Actions Console でプロジェクトを作成した際に同時に作成された Firebase プロジェクトがあるので、それに関連付ける。
 
 ```txt
 ? Please select an option: (Use arrow keys)
@@ -133,7 +133,7 @@ Actions Console でプロジェクトを作成した際に同時に作成され�
 > smart-home-sample02 (smart-home-sample02)
 ```
 
-Functions の設定をしていきます。
+Functions の設定をしていく。
 
 - 使用言語は TypeScript
 - ESLint を導入
@@ -145,7 +145,7 @@ Functions の設定をしていきます。
 ? Do you want to install dependencies with npm now? Yes
 ```
 
-完了しました。
+完了した。
 
 ```txt
 +  Firebase initialization complete!
@@ -153,9 +153,9 @@ Functions の設定をしていきます。
 
 ### Functions 素振り
 
-とりあえず Hello World していきます。
+とりあえず Hello World していく。
 
-`functions/src/index.ts` 上に既のコードがあります。
+`functions/src/index.ts` 上に既のコードがある。
 
 ```typescript:functions/src/index.ts
 import * as functions from "firebase-functions";
@@ -171,21 +171,21 @@ export const helloWorld = functions.https.onRequest((request, response) => {
 
 #### ローカル上で起動
 
-deploy する前に、ローカル上に functions をエミュレートして確認してみます。
+deploy する前に、ローカル上に functions をエミュレートして確認してみる。
 
-まずはコードをビルドします。
+まずはコードをビルドする。
 
 ```bash
 npm run build
 ```
 
-続いてエミュレータを起動します。
+続いてエミュレータを起動する。
 
 ```bash
 firebase emulators:start
 ```
 
-これで local 上に funcitions の検証ができます。
+これで local 上に funcitions の検証ができる。
 
 ```bash
 $ curl http://127.0.0.1:5001/smart-home-sample02/us-central1/helloWorld
@@ -194,13 +194,13 @@ Hello from Firebase!
 
 #### Deploy
 
-local で確認できたので、実際に deploy してみます。
+local で確認できたので、実際に deploy してみる。
 
 ```bash
 firebase deploy
 ```
 
-エラーになりました。
+エラーになった。
 
 ```txt
 Error: Your project smart-home-sample02 must be on the Blaze (pay-as-you-go) plan to complete this command. Required API artifactregistry.googleapis.com can't be enabled until the upgrade is complete. To upgrade, visit the following URL:
@@ -208,11 +208,11 @@ Error: Your project smart-home-sample02 must be on the Blaze (pay-as-you-go) pla
 https://console.firebase.google.com/project/smart-home-sample02/usage/details
 ```
 
-料金プランを変更する必要があるようです。 Blaze プランにします。
+料金プランを変更する必要があるようだ。 Blaze プランにする。
 
-無料枠内の利用に留まる筈なので、余程変な使い方をしないかぎりお金はかからないはずです。けど一応 [Cloud Console](https://console.cloud.google.com/) 上の予算とアラートからアラートを設定しておいたほうがいいとおもいます。
+無料枠内の利用に留まる筈なので、余程変な使い方をしないかぎりお金はかからないはずだ。けど一応 [Cloud Console](https://console.cloud.google.com/) 上の予算とアラートからアラートを設定しておいたほうがいいとおもう。
 
-料金プランを変更したら、あらためて deploy してみます。
+料金プランを変更したら、あらためて deploy してみる。
 
 ```txt
 +  Deploy complete!
@@ -220,31 +220,31 @@ https://console.firebase.google.com/project/smart-home-sample02/usage/details
 Project Console: https://console.firebase.google.com/project/smart-home-sample02/overview
 ```
 
-うまくいきました。 fuctions の関数を実行してみます。
+うまくいった。 fuctions の関数を実行してみる。
 
 ```txt
 $ curl https://us-central1-smart-home-sample02.cloudfunctions.net/helloWorld
 Hello from Firebase!
 ```
 
-できました。
+できた。
 
 ### Functions 開発事前準備
 
-本格的に開発を始めるまえにもろもろ準備をしていきます。
+本格的に開発を始めるまえにもろもろ準備をしていく。
 
 #### Node.js バージョン固定
 
-Volta には、[プロジェクト毎に利用する Node.js / npm のバージョンを固定する機能](https://docs.volta.sh/guide/#why-volta)があります。
+Volta には、[プロジェクト毎に利用する Node.js / npm のバージョンを固定する機能](https://docs.volta.sh/guide/#why-volta) がある。
 
-これで [Functions で利用する Node ランタイム](https://cloud.google.com/functions/docs/concepts/nodejs-runtime)にあわせてバージョンを固定します。
+これで [Functions で利用する Node ランタイム](https://cloud.google.com/functions/docs/concepts/nodejs-runtime) にあわせてバージョンを固定する。
 
 ```bash
 volta pin node@16
 volta pin npm@8
 ```
 
-バージョンを確認してみます。
+バージョンを確認してみる。
 
 ```txt
 > node -v
@@ -254,7 +254,7 @@ v16.18.1
 8.19.3
 ```
 
-package.json に固定バージョンが追記されます。
+package.json に固定バージョンが追記される。
 
 ```diff:functions/package.json
 +  "volta": {
@@ -265,13 +265,13 @@ package.json に固定バージョンが追記されます。
 
 #### Prettier の導入
 
-ESLint とは別に、コードフォーマッタの [Prettier](https://prettier.io/) を導入します。
+ESLint とは別に、コードフォーマッタの [Prettier](https://prettier.io/) を導入する。
 
 ```bash
 npm i -D prettier eslint-config-prettier
 ```
 
-.eslintrc.js の `extends` に `prettier` を追記します。これによって ESLint 上の Prettier と競合するルールは無効になります。
+.eslintrc.js の `extends` に `prettier` を追記する。これによって ESLint 上の Prettier と競合するルールは無効になる。
 
 ```diff:functions/.eslintrc.js
      "plugin:import/typescript",
@@ -281,7 +281,7 @@ npm i -D prettier eslint-config-prettier
    ],
 ```
 
-npm script の順次実行ができる `npm-run-all` を導入し、 lint のコマンドも更新します。
+npm script の順次実行ができる `npm-run-all` を導入し、 lint のコマンドも更新する。
 
 ```bash
 npm i -D npm-run-all
@@ -299,11 +299,11 @@ npm i -D npm-run-all
      "build": "tsc",
 ```
 
-これで `npm run fix` を実行すると ESLint と Prettier による Lint & Format がかかるはずです。
+これで `npm run fix` を実行すると ESLint と Prettier による Lint & Format がかかるはずだ。
 
 #### 依存のアップデート
 
-とりあえず雑にアップデートしておきます。別に誰かが使うわけでもないし。
+とりあえず雑にアップデートしておく。別に誰かが使うわけでもないし。
 
 ```bash
 npx npm-check-updates -u
@@ -315,7 +315,7 @@ npm install
 
 <https://firebase.google.com/docs/functions/locations#best_practices_for_changing_region>
 
-デフォルトのロケーションは `us-central1` なので、明示的に `asia-northeast1` を指定するようにします。
+デフォルトのロケーションは `us-central1` なので、明示的に `asia-northeast1` を指定するようにする。
 
 ```diff:functions/src/index.ts
 -export const helloWorld = functions.https.onRequest((request, response) => {
@@ -332,13 +332,13 @@ npm install
 +  });
 ```
 
-デプロイしてみます。
+デプロイしてみる。
 
 ```bash
 firebase deploy
 ```
 
-`us-central1` 上のリソースを削除するか聞かれるはずです。削除します。
+`us-central1` 上のリソースを削除するか聞かれるはずだ。削除する。
 
 ```txt
 ? Would you like to proceed with deletion? Selecting no will continue the rest of the deployments. Yes
@@ -346,13 +346,13 @@ i  functions: creating Node.js 16 function helloWorld(asia-northeast1)...
 i  functions: deleting Node.js 16 function helloWorld(us-central1)...
 ```
 
-デプロイできました。
+デプロイできた。
 
 ```txt
 +  Deploy complete!
 ```
 
-実行してみます。
+実行してみる。
 
 ```txt
 > curl https://asia-northeast1-smart-home-sample02.cloudfunctions.net/helloWorld
@@ -361,6 +361,6 @@ Hello from Firebase!
 
 ## つづく
 
-ここまででとりあえずスマートホーム操作アプリ構築の事前準備が完了しました。
+ここまででとりあえずスマートホーム操作アプリ構築の事前準備が完了した。
 
-次は認証処理を用意してきます。
+次は認証処理を用意してく。

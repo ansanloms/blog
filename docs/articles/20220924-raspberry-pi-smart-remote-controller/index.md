@@ -4,15 +4,15 @@ createdAt: "2022-09-24T00:00:00+09:00"
 
 # Raspberry Pi Zero WH でスマートリモコン的なものをつくりました
 
-Raspberry Pi Zero WH を手に入れました。ちょっと前に Google Home も買ったのでスマートリモコン的なことをしようとおもいました。
+Raspberry Pi Zero WH を手に入れた。ちょっと前に Google Home も買ったのでスマートリモコン的なことをしようとおもった。
 
-電子工作なんて工業高校でやった PIC マイコン以来です。なにもかもわすれています。
+電子工作なんて工業高校でやった PIC マイコン以来だ。なにもかもわすれている。
 
 ## Raspberry Pi Zero WH の準備
 
-いつもどおり Raspberry Pi Imager で microSD に書き込みます。 OS は Raspberry Pi OS Lite (32 bit) にしました。
+いつもどおり Raspberry Pi Imager で microSD に書き込む。 OS は Raspberry Pi OS Lite (32 bit) にした。
 
-Wi-Fi と SSH を使いたいので、書き込む際に右下の歯車から次の通り詳細設定をします。
+Wi-Fi と SSH を使いたいので、書き込む際に右下の歯車から次の通り詳細設定をする。
 
 - 「SSH を有効にする」にチェック。
   - 「公開鍵認証のみを許可する」を選択し、 authorized_keys を入力。
@@ -21,9 +21,9 @@ Wi-Fi と SSH を使いたいので、書き込む際に右下の歯車から次
 - 「Wi-Fi を設定する」にチェック。
   - SSID やパスワード等をよしなに入力。
 
-尚 Raspberry Pi Zero WH についている無線 LAN は 2.4 GHz 帯のみ対応しています。これを忘れて 5 GHz 帯の SSID を登録して数時間溶かしました。
+尚 Raspberry Pi Zero WH についている無線 LAN は 2.4 GHz 帯のみ対応している。これを忘れて 5 GHz 帯の SSID を登録して数時間溶かした。
 
-準備できたらとりあえず諸々最新にしておきます。
+準備できたらとりあえず諸々最新にしておく。
 
 ```bash
 sudo apt update
@@ -34,26 +34,26 @@ sudo apt upgrade
 
 <https://abyz.me.uk/rpi/pigpio/>
 
-pigpio は Raspberry Pi の GPIO (汎用入出力)にアクセスする為のライブラリです。
+pigpio は Raspberry Pi の GPIO (汎用入出力)にアクセスする為のライブラリだ。
 
 ```bash
 sudo apt install pigpio
 ```
 
-pigpio デーモンも起動しておく必要があるので systemctl で登録しておきます。
+pigpio デーモンも起動しておく必要があるので systemctl で登録しておく。
 
 ```bash
 sudo systemctl enable pigpiod
 sudo systemctl start pigpiod
 ```
 
-起動しているか確認します。
+起動しているか確認する。
 
 ```bash
 sudo systemctl status pigpiod
 ```
 
-併せて、 pigpio の作者による赤外線送受信の為のプログラム [IR Record and Playback](http://abyz.me.uk/rpi/pigpio/examples.html#Python_irrp_py) も入手しておきます。
+併せて、 pigpio の作者による赤外線送受信の為のプログラム [IR Record and Playback](http://abyz.me.uk/rpi/pigpio/examples.html#Python_irrp_py) も入手しておく。
 
 ```bash
 sudo apt install python3-pigpio
@@ -64,9 +64,9 @@ curl http://abyz.me.uk/rpi/pigpio/code/irrp_py.zip | zcat > irrp.py
 
 <https://www.raspberrypi.com/documentation/computers/os.html#gpio-and-the-40-pin-header>
 
-今回は GPIO 22 で赤外線の送信を、 GPIO 23 で赤外線を受信します。
+今回は GPIO 22 で赤外線の送信を、 GPIO 23 で赤外線を受信する。
 
-次の通りに設定します。設定内容の詳細は <http://abyz.me.uk/rpi/pigpio/pigs.html> にあります。
+次の通りに設定する。設定内容の詳細は <http://abyz.me.uk/rpi/pigpio/pigs.html> にある。
 
 ```bash
 # GPIO 22 を出力(書込)モードに
@@ -84,7 +84,7 @@ echo "pud 22 u" > /dev/pigpio
 
 ### 赤外線の受信
 
-[赤外線リモコン受信モジュール](https://akizukidenshi.com/catalog/g/gI-04659/)を用います。
+[赤外線リモコン受信モジュール](https://akizukidenshi.com/catalog/g/gI-04659/) を用いる。
 
 |        | 位置 | 接続先  | 物理番号 |
 | :----- | :--- | :------ | :------- |
@@ -92,29 +92,29 @@ echo "pud 22 u" > /dev/pigpio
 | GROUND | 中央 | GROUND  | 6        |
 | VCC    | 右   | 3.3 V   | 1        |
 
-次の通り実行して受信した赤外線を記録します。各オプションの詳細は `irrp.py` 先頭のコメントにあります。
+次の通り実行して受信した赤外線を記録する。各オプションの詳細は `irrp.py` 先頭のコメントにある。
 
 ```bash
 python3 ./irrp.py --record --gpio 23 --post 130 --file codes.json test
 ```
 
-受信待機状態になります。
+受信待機状態になる。
 
 ```txt
 Recording
 Press key for 'test'
 ```
 
-そうしたら赤外線リモコン受信モジュールに向けて登録したいリモコン操作します。問題なく受信できれば `Okay` と表示されるはずです。
+そうしたら赤外線リモコン受信モジュールに向けて登録したいリモコン操作する。問題なく受信できれば `Okay` と表示されるはずだ。
 
-確認の為再度受信待機状態になるので、再度リモコン操作します。問題なければ再度 `Okay` と表示されるはずです。因みに確認をスキップしたい場合は `--no-confirm` オプションを付与します。
+確認の為再度受信待機状態になるので、再度リモコン操作する。問題なければ再度 `Okay` と表示されるはずだ。因みに確認をスキップしたい場合は `--no-confirm` オプションを付与する。
 
 ```txt
 Press key for 'test' to confirm
 Okay
 ```
 
-`codes.json` に受信した信号データが入っているはずです。
+`codes.json` に受信した信号データが入っているはずだ。
 
 ```json:codes.json
 {"test": [1956, 1019, 5432, 1019, 1457, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 1457, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 1457, 531, 1457, 531, 488, 531, 1457, 531, 1457, 531, 1457, 531, 1457, 531, 488, 531, 488, 11215, 1956, 1019, 5432, 1019, 1457, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 1457, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 1457, 531, 1457, 531, 488, 531, 1457, 531, 1457, 531, 1457, 531, 1457, 531, 488, 531, 488, 11215, 1956, 1019, 5432, 1019, 1457, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 1457, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 488, 531, 1457, 531, 1457, 531, 488, 531, 1457, 531, 1457, 531, 1457, 531, 1457, 531, 488, 531, 488]}
@@ -122,9 +122,9 @@ Okay
 
 ### 赤外線の送信
 
-[こちら](https://vintagechips.wordpress.com/2013/10/05/%E8%B5%A4%E5%A4%96%E7%B7%9Aled%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E5%9B%9E%E8%B7%AF%E3%81%AE%E6%B1%BA%E5%AE%9A%E7%89%88/)を参考に回路を組みます。今回は赤外線 LED を 2 つにしました。
+[こちら](https://vintagechips.wordpress.com/2013/10/05/%E8%B5%A4%E5%A4%96%E7%B7%9Aled%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E5%9B%9E%E8%B7%AF%E3%81%AE%E6%B1%BA%E5%AE%9A%E7%89%88/) を参考に回路を組む。今回は赤外線 LED を 2 つにした。
 
-次の通り実行すると信号データを送信します。
+次の通り実行すると信号データを送信する。
 
 ```bash
 python3 ./irrp.py --play --gpio 22 --file codes.json test
@@ -132,7 +132,7 @@ python3 ./irrp.py --play --gpio 22 --file codes.json test
 
 ### 長い信号データの送信
 
-エアコンの冷房の信号データを送信してみたら次のようなエラーになりました。
+エアコンの冷房の信号データを送信してみたら次のようなエラーになった。
 
 ```bash
 $ python3 irrp.py --play --gpio 22 --file codes.json cooling
@@ -146,20 +146,20 @@ Traceback (most recent call last):
 pigpio.error: 'chain is too long'
 ```
 
-`pigpio.error: 'chain is too long'` は、[送信する信号データが長すぎる(600 エントリ以上)](http://abyz.me.uk/rpi/pigpio/python.html)際のエラーのようです。
+`pigpio.error: 'chain is too long'` は、[送信する信号データが長すぎる(600 エントリ以上)](http://abyz.me.uk/rpi/pigpio/python.html) 際のエラーのようだ。
 
-これを回避するには次の方法があるようです。
+これを回避するには次の方法があるようだ。
 
 - [信号データを圧縮する](https://korintje.com/archives/28)
 - [信号データを分割する](http://www.neko.ne.jp/~freewing/raspberry_pi/raspberry_pi_gpio_pigpio_ir_remote_control/)
 
-今回は信号データを圧縮する方法でやっていきます。
+今回は信号データを圧縮する方法でやっていく。
 
-最初は分割案でやっていこうとしたのですが、日立のエアコンだとイマイチどこで分割するべきか図りかねたので断念しました。
+最初は分割案でやっていこうとしたのだが、日立のエアコンだとイマイチどこで分割するべきか図りかねたので断念した。
 
 ## つづく
 
-とりあえず赤外線リモコンの代替を Raspberry Pi Zero WH に載せることができました。後は外部、例えば Google Home 等からこれらを操作できればと思います。
+とりあえず赤外線リモコンの代替を Raspberry Pi Zero WH に載せることができた。後は外部、例えば Google Home 等からこれらを操作できればと思う。
 
 ## 参考にしたドキュメント
 

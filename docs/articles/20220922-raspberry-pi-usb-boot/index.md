@@ -4,50 +4,50 @@ createdAt: "2022-09-22T00:00:00+09:00"
 
 # Raspberry Pi 4 で USB に繋いだ SSD から起動するようにしました
 
-M.2 拡張スロットが付いた Raspberry Pi 4 のケースを買ったので、SSD から起動するようにしました。
+M.2 拡張スロットが付いた Raspberry Pi 4 のケースを買ったので、SSD から起動するようにした。
 
 ## 用意したもの
 
 - [Argon ONE M.2 Case for Raspberry Pi 4](https://www.argon40.com/products/argon-one-m-2-case-for-raspberry-pi-4)
 
-別途電子工作をやろうと思い立ちまして購入しました。
+別途電子工作をやろうと思い立って購入した。
 
-[前回購入したケース](https://flirc.tv/products/flirc-raspberrypi4-silver?variant=43085036454120)では GPIO ピンが見えないので新しくケースを買ったら M.2 の SSD スロットも付いていたので今回の SSD 起動をやってみようと思った次第です。
+[前回購入したケース](https://flirc.tv/products/flirc-raspberrypi4-silver?variant=43085036454120) では GPIO ピンが見えないので新しくケースを買ったら M.2 の SSD スロットも付いていたので今回の SSD 起動をやってみようと思った次第だ。
 
 - [MMOMENT 256GB M.2 2280 SSD](https://www.amazon.co.jp/gp/product/B09W2Q1BXH)
 
-なんかタイムセールで 3,000 円くらいだったので買えました。最悪ダメなやつだったとしてもこの値段なら諦められるかなってかんじです。
+なんかタイムセールで 3,000 円くらいだったので買えた。最悪ダメなやつだったとしてもこの値段なら諦められるかなってかんじだ。
 
 ## 実施内容
 
-SSD にも Ubuntu Server を導入しようと思います。
+SSD にも Ubuntu Server を導入しようと思う。
 
 ### microSD から Raspberry Pi OS Lite (64-bit) を起動
 
-ブートローダの更新や SSD への書き込みの為に、先ずは microSD から Raspberry Pi の起動をします。
+ブートローダの更新や SSD への書き込みの為に、先ずは microSD から Raspberry Pi の起動をする。
 
-Raspberry Pi Imager で microSD に書き込みます。
+Raspberry Pi Imager で microSD に書き込む。
 
 ```bash
 winget install RaspberryPiFoundation.RaspberryPiImager
 ```
 
-`Raspberry Pi OS Lite (64-bit)` をインストールします。
+`Raspberry Pi OS Lite (64-bit)` をインストールする。
 
-書き込む際に右下の歯車から次の通り詳細設定をします。
+書き込む際に右下の歯車から次の通り詳細設定をする。
 
 - 「SSH を有効にする」にチェック。
   - 「公開鍵認証のみを許可する」を選択し、 authorized_keys を入力。
 - 「Wi-Fi を設定する」にチェック。
   - 「SSID」「パスワード」「Wi-fi を使う国」をよしなに入力。
 
-書き込んだら Raspberry Pi に microSD を差し込んで起動します。そのまま ssh 接続できるはずです。
+書き込んだら Raspberry Pi に microSD を差し込んで起動する。そのまま ssh 接続できるはずだ。
 
 ```bash
 ssh pi@192.168.x.x
 ```
 
-とりいそぎ各種ライブラリを更新します。
+とりいそぎ各種ライブラリを更新する。
 
 ```bash
 $ sudo apt update
@@ -58,10 +58,10 @@ $ sudo apt upgrade
 
 <https://github.com/raspberrypi/rpi-eeprom>
 
-[リリースノート](https://github.com/raspberrypi/rpi-eeprom/blob/master/firmware/release-notes.md#2020-09-14-promote-the-2020-09-03-release-to-be-the-default-eeprom-images)にある通り、
-2020-09-03 版以降のバージョンから USB boot をサポートしています。
+[リリースノート](https://github.com/raspberrypi/rpi-eeprom/blob/master/firmware/release-notes.md#2020-09-14-promote-the-2020-09-03-release-to-be-the-default-eeprom-images) にある通り、
+2020-09-03 版以降のバージョンから USB boot をサポートしている。
 
-現時点のブートローダのバージョンを確認します。
+現時点のブートローダのバージョンを確認する。
 
 ```bash
 $ vcgencmd bootloader_version
@@ -72,24 +72,24 @@ update-time 1663866239
 capabilities 0x0000007f
 ```
 
-結論から言うと今回はブートローダの更新をする必要がありませんでした。
+結論から言うと今回はブートローダの更新をする必要がなかった。
 
 ### ブートローダの更新
 
-もし更新するなら以下を実施します。
+もし更新するなら以下を実施する。
 
 `sudo apt upgrade` しておくと `/lib/firmware/raspberrypi/bootloader` 配下に eeprom
-のバイナリが降ってきているはずです。
+のバイナリが降ってきているはずだ。
 
-先ずは関連しているリリースチャネルを確認します。 `/etc/default/rpi-eeprom-update` を確認します。
+先ずは関連しているリリースチャネルを確認する。 `/etc/default/rpi-eeprom-update` を確認する。
 
 ```bash
 $ cat /etc/default/rpi-eeprom-update
 FIRMWARE_RELEASE_STATUS="default"
 ```
 
-`FIRMWARE_RELEASE_STATUS` でリリースチャネルを指定します。今回は default でしたけど、 critical
-にシンボリックリンクが張られているんですけどそういうもんなんでしょうか。
+`FIRMWARE_RELEASE_STATUS` でリリースチャネルを指定する。今回は default だったけど、 critical
+にシンボリックリンクが張られているんだけどそういうもんなんだろうか。
 
 ```bash
 $ ll /lib/firmware/raspberrypi/bootloader
@@ -104,7 +104,7 @@ lrwxrwxrwx 1 root root     6  3月 18  2022 latest -> stable/
 drwxr-xr-x 2 root root  4096  8月  9 20:59 stable/
 ```
 
-とりいそぎ `FIRMWARE_RELEASE_STATUS` の値を stable に変更します。
+とりいそぎ `FIRMWARE_RELEASE_STATUS` の値を stable に変更する。
 
 ```bash
 $ sudo cp /etc/default/rpi-eeprom-update /etc/default/rpi-eeprom-update.20220922
@@ -121,9 +121,9 @@ $ sudo vim /etc/default/rpi-eeprom-update
 ```
 
 `/lib/firmware/raspberrypi/bootloader/stable/`
-配下にある一番最新の(最後の日付の)バイナリを指定してアップデートします。
+配下にある一番最新の(最後の日付の)バイナリを指定してアップデートする。
 
-その後に再起動します。再起動後にバージョンが更新されたことを確認します。
+その後に再起動する。再起動後にバージョンが更新されたことを確認する。
 
 ```bash
 $ sudo rpi-eeprom-update -d -f /lib/firmware/raspberrypi/bootloader/stable/pieeprom-2022-03-10.bin
@@ -135,27 +135,27 @@ $ vcgencmd bootloader_version
 
 ### SSD に OS イメージを書き込む
 
-一旦シャットダウンし、ケースに SSD を設定して起動します。
+一旦シャットダウンし、ケースに SSD を設定して起動する。
 
-`lsblk` で SSD を確認します。今回は `/dev/sda` にありました。
+`lsblk` で SSD を確認する。今回は `/dev/sda` にあった。
 
 <https://ubuntu.com/download/raspberry-pi> から Raspberry Pi 用 Ubuntu Server の OS
-イメージをダウンロードしてきます。
+イメージをダウンロードしてくる。
 
 ```bash
 $ wget https://cdimage.ubuntu.com/releases/22.04.1/release/ubuntu-22.04.1-preinstalled-server-arm64+raspi.img.xz
 ```
 
-OS イメージを SSD に書き込みます。
+OS イメージを SSD に書き込む。
 
 ```bash
 $ xzcat ubuntu-22.04.1-preinstalled-server-arm64+raspi.img.xz | sudo dd bs=4M of=/dev/sda
 ```
 
-書き込んだら、起動時の Wi-Fi 接続とかの為に cloud-init の設定を書き換える必要があります。
+書き込んだら、起動時の Wi-Fi 接続とかの為に cloud-init の設定を書き換える必要がある。
 
-適当なところに mount します。後は[このまえ](../20210503-raspberry-pi/index.md)のように cloud-init
-の設定を書き換えます。
+適当なところに mount する。後は [このまえ](../20210503-raspberry-pi/index.md) のように cloud-init
+の設定を書き換える。
 
 ```bash
 $ sudo mkdir -p /mnt/ssd
@@ -163,7 +163,7 @@ $ sudo mount /dev/sda1 /mnt/ssd
 $ cd /mnt/ssd
 ```
 
-終わったら umount してシャットダウンします。
+終わったら umount してシャットダウンする。
 
 ```bash
 $ sudo umount /mnt/ssd
@@ -172,15 +172,15 @@ $ sudo shutdown now
 
 ### 再起動
 
-Raspberry Pi から microSD を外して電源を入れます。
+Raspberry Pi から microSD を外して電源を入れる。
 
-Ubuntu Server の場合[初回起動時はネットワークに接続されない](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#3-wifi-or-ethernet)ので、よきにはからって電源コードを引っこ抜いて再起動します。
+Ubuntu Server の場合 [初回起動時はネットワークに接続されない](https://ubuntu.com/tutorials/how-to-install-ubuntu-on-your-raspberry-pi#3-wifi-or-ethernet) ので、よきにはからって電源コードを引っこ抜いて再起動する。
 
-再起動後に SSH 接続できたら成功です。
+再起動後に SSH 接続できたら成功だ。
 
 ## おわり
 
-よかったですね。
+よかったね。
 
 ## 参考にしたドキュメント
 
