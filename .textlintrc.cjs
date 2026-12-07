@@ -1,42 +1,28 @@
 module.exports = {
   rules: {
     "preset-ja-technical-writing": {
-      // 文の長さ。
       "sentence-length": {
         max: 600,
       },
 
-      // 連続できる最大の漢字長。
       "max-kanji-continuous-len": {
         max: 15,
       },
 
-      // 敬体と常体の設定。
       "no-mix-dearu-desumasu": {
-        // 見出し(Header)。
-        preferInHeader: "ですます",
-
-        // 本文(Body)。
-        preferInBody: "ですます",
-
-        // 箇条書き(List)。
-        preferInList: "ですます",
-
-        // 文末以外でも敬体(ですます調)と常体(である調)を厳しくチェックするかどうか。
+        preferInHeader: "である",
+        preferInBody: "である",
+        preferInList: "である",
         strict: true,
       },
 
-      // 感嘆符と疑問符の設定。
       "no-exclamation-question-mark": false,
 
-      // 弱い表現を禁止するかどうか。
       "ja-no-weak-phrase": false,
 
-      // 助詞の連続をの設定。
       // 「かどうか」とかあるし文章伝わる割と対応しんどいので一旦無効で。
       "no-doubled-joshi": false,
 
-      // 文末の句点忘れを --fix で自動的に補完する。
       "ja-no-mixed-period": {
         forceAppendPeriod: true,
       },
@@ -44,16 +30,21 @@ module.exports = {
 
     // https://github.com/textlint-ja/textlint-rule-preset-ja-spacing
     "preset-ja-spacing": {
-      // 全角半角間にスペースを空ける。
       "ja-space-between-half-and-full-width": {
         space: "always",
       },
+      "ja-space-around-code": { before: true, after: true },
+      "ja-space-around-link": { before: true, after: true },
     },
 
     // https://github.com/textlint-ja/textlint-rule-preset-JTF-style
     "preset-jtf-style": {
+      // 文体は no-mix-dearu-desumasu が唯一決める。1.1.1.本文 は多数決で敬体を要求し矛盾する指摘を出すため無効化する。
+      "1.1.1.本文": false,
       "1.1.3.箇条書き": false,
-      "2.1.5.カタカナ": true,
+      // JTF 外来語辞書は「プラットフォーム → プラットホーム」「インタフェース → インターフェイス」
+      // のような表記を要求し、一般的な技術文書の表記と合わないため無効のままにする。
+      "2.1.5.カタカナ": false,
       "3.1.1.全角文字と半角文字の間": false,
       "4.2.6.ハイフン(-)": false,
       "4.2.7.コロン(：)": false,
@@ -77,6 +68,9 @@ module.exports = {
       "ai-tech-writing-guideline": {
         severity: "info",
       },
+      // 「**ラベル**: 説明」の形の箇条書きを許容するため太字ラベルの検出だけを止める。
+      // 装飾絵文字の検出 (ListItem の本文全体を対象にする) は残す。
+      "no-ai-list-formatting": { disableBoldListItems: true },
     },
   },
 };
