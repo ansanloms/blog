@@ -4,9 +4,9 @@ createdAt: "2021-04-30T00:00:00+09:00"
 
 # Next.js + TypeScript でやっていきをはじめる手順をまとめました
 
-このブログとかつくりはじめるときの手順とかをまとめようとおもいました。
+このブログとかつくりはじめるときの手順とかをまとめようとおもった。
 
-2020 年 4 月時点の手順です。
+2020 年 4 月時点の手順だ。
 
 ## 使用する技術
 
@@ -24,7 +24,7 @@ npm init -y
 
 ### TypeScript + Next.js
 
-TypeScript + Next.js でやっていきます。
+TypeScript + Next.js でやっていく。
 
 <https://nextjs.org/docs/basic-features/typescript>
 
@@ -33,7 +33,7 @@ npm i next react react-dom
 npm i -D typescript @types/react @types/react-dom @types/node
 ```
 
-取り急ぎ開発サーバを起動できる為、 `./src/pages` に `index.tsx` を用意します。
+取り急ぎ開発サーバを起動できる為、 `./src/pages` に `index.tsx` を用意する。
 
 ```bash
 mkdir ./src/pages
@@ -49,21 +49,21 @@ const Index: NextPage = () => <div>Hello! Next.js</div>;
 export default Index;
 ```
 
-開発サーバを起動してみます。
+開発サーバを起動してみる。
 
 ```bash
 npx next dev
 ```
 
-<http://localhost:3000/> にて開発サーバを起動していることを確認します。
+<http://localhost:3000/> にて開発サーバを起動していることを確認する。
 
 #### tsconfig.json
 
-`next dev` 時に TypeScript を使用していることを検知すると、自動的に next-env.d.ts および tsconfig.json を生成します。 tsconfig.json のデフォルトでは `"strict": false` となっています。今回は `"strict": true` に書き換えてやっていきます。
+`next dev` 時に TypeScript を使用していることを検知すると、自動的に next-env.d.ts および tsconfig.json を生成する。 tsconfig.json のデフォルトでは `"strict": false` となっている。今回は `"strict": true` に書き換えてやっていく。
 
 #### scripts
 
-`next build` / `next start` / `next export` も実行できることを試し、問題なくば package.json の scripts に記述しときます。
+`next build` / `next start` / `next export` も実行できることを試し、問題なくば package.json の scripts に記述しとく。
 
 ```json:package.json
 {
@@ -78,7 +78,7 @@ npx next dev
 
 #### .gitigonre
 
-ついでに `.gitigonre` も用意しておきます。
+ついでに `.gitigonre` も用意しておく。
 
 ```.gitignore
 node_modules
@@ -88,9 +88,9 @@ out
 
 ### ESLint と Prettier の導入
 
-ソースコードをきれいにしてく為に [ESLint](https://eslint.org/) と [Prettier](https://prettier.io/) を導入していきます。
+ソースコードをきれいにしてく為に [ESLint](https://eslint.org/) と [Prettier](https://prettier.io/) を導入していく。
 
-ESLint では **書式ルール(Formatting rules)** に対応し、 Prettier では **品質ルール(Code-quality rules)** に対応します。
+ESLint では **書式ルール(Formatting rules)** に対応し、 Prettier では **品質ルール(Code-quality rules)** に対応する。
 
 > <https://prettier.io/docs/en/comparison.html>
 
@@ -100,7 +100,7 @@ ESLint では **書式ルール(Formatting rules)** に対応し、 Prettier で
 npm i -D eslint
 ```
 
-`eslint --init` で ESLint の初期設定をします。今回はこんなかんじにしました。
+`eslint --init` で ESLint の初期設定をする。今回はこんなかんじにした。
 
 ```bash
 $ npx eslint --init
@@ -115,11 +115,11 @@ $ npx eslint --init
 √ Would you like to install them now with npm? · Yes
 ```
 
-直下に .eslintrc.js が生成されます。
+直下に .eslintrc.js が生成される。
 
-実行直後に `Warning: React version not specified in eslint-plugin-react settings. See https://github.com/yannickcr/eslint-plugin-react#configuration .` と怒られました。
+実行直後に `Warning: React version not specified in eslint-plugin-react settings. See https://github.com/yannickcr/eslint-plugin-react#configuration .` と怒られた。
 
-[eslint-plugin-react の README.md](https://github.com/yannickcr/eslint-plugin-react#configuration) を参考に .eslintrc.js を次の通り修正します。
+[eslint-plugin-react の README.md](https://github.com/yannickcr/eslint-plugin-react#configuration) を参考に .eslintrc.js を次の通り修正する。
 
 ```diff:.eslintrc.js
 @@ -20,6 +20,11 @@
@@ -136,7 +136,7 @@ $ npx eslint --init
  };
 ```
 
-取り急ぎ `eslint --ignore-path .gitignore .` を実行し、問題なく Lint 処理ができることを確認します。ソースコードに何も問題なければなにも出力されないはずです。
+取り急ぎ `eslint --ignore-path .gitignore .` を実行し、問題なく Lint 処理ができることを確認する。ソースコードに何も問題なければなにも出力されないはずだ。
 
 #### Prettier
 
@@ -144,7 +144,7 @@ $ npx eslint --init
 npm i -D prettier
 ```
 
-取り急ぎ `prettier --check --ignore-path .gitignore .` を実行し、問題なく Lint 処理ができることを確認します。
+取り急ぎ `prettier --check --ignore-path .gitignore .` を実行し、問題なく Lint 処理ができることを確認する。
 
 ```bash
 $ npx prettier --check --ignore-path .gitignore .
@@ -155,8 +155,8 @@ Checking formatting...
 [warn] Code style issues found in the above file(s). Forgot to run Prettier?
 ```
 
-そうすると現時点でフォーマット対象のファイルがあるようです。このうち next-env.d.ts 内の [Triple-slash directives](https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html) がフォーマット対象になってしまうので、とりあえず .prettierignore を用意して next-env.d.ts を Prettier
-対象から除外します。
+そうすると現時点でフォーマット対象のファイルがあるようだ。このうち next-env.d.ts 内の [Triple-slash directives](https://www.typescriptlang.org/docs/handbook/triple-slash-directives.html) がフォーマット対象になってしまうので、とりあえず .prettierignore を用意して next-env.d.ts を Prettier
+対象から除外する。
 
 ```txt.prettierignore
 next-env.d.ts
@@ -164,11 +164,11 @@ next-env.d.ts
 
 #### ESLint と Prettier の併用に伴う設定
 
-ちょっと前まではよく [eslint-plugin-prettier](https://www.npmjs.com/package/eslint-plugin-prettier) を導入して ESLint 側から Prettier を実行するようにしていましたが、 2021 年 4 月時点で[公式](https://prettier.io/docs/en/integrating-with-linters.html)で推奨していない方式のようです。
+ちょっと前まではよく [eslint-plugin-prettier](https://www.npmjs.com/package/eslint-plugin-prettier) を導入して ESLint 側から Prettier を実行するようにしていたが、 2021 年 4 月時点で [公式](https://prettier.io/docs/en/integrating-with-linters.html) で推奨していない方式のようだ。
 
-現行は ESLint 上で Prettier と競合するルールを OFF にし、 ESLint と Prettier を別々に実行する方式が推奨されているようです。
+現行は ESLint 上で Prettier と競合するルールを OFF にし、 ESLint と Prettier を別々に実行する方式が推奨されているようだ。
 
-Prettier と競合するルールをすべて OFF にする [eslint-config-prettier](https://www.npmjs.com/package/eslint-config-prettier) を導入し .eslintrc.js に旨追記します。
+Prettier と競合するルールをすべて OFF にする [eslint-config-prettier](https://www.npmjs.com/package/eslint-config-prettier) を導入し .eslintrc.js に旨追記する。
 
 ```
 npm i -D eslint-config-prettier
@@ -187,7 +187,7 @@ npm i -D eslint-config-prettier
 
 #### scripts
 
-package.json に lint およびそれを fix させる script を追記します。
+package.json に lint およびそれを fix させる script を追記する。
 
 ```json:package.json
 "scripts": {
@@ -198,7 +198,7 @@ package.json に lint およびそれを fix させる script を追記します
 },
 ```
 
-[npm-run-all](https://www.npmjs.com/package/npm-run-all) を導入し lint および fix を一括でできるようにします。
+[npm-run-all](https://www.npmjs.com/package/npm-run-all) を導入し lint および fix を一括でできるようにする。
 
 ```bash
 npm i -D npm-run-all
@@ -215,14 +215,14 @@ npm i -D npm-run-all
 
 <https://nextjs.org/docs/basic-features/built-in-css-support#sass-support>
 
-SCSS をかいていけるようにします。 Next.js では [sass](https://www.npmjs.com/package/sass) を導入するだけでつかえます。
+SCSS をかいていけるようにする。 Next.js では [sass](https://www.npmjs.com/package/sass) を導入するだけでつかえる。
 
 ```bash
 npm install sass
 ```
 
-尚 [Css Modules](https://github.com/css-modules/css-modules) でやっていくつもりです。 Next.js では何も設定せずに CSS Modules がつかえます。
+尚 [Css Modules](https://github.com/css-modules/css-modules) でやっていくつもりだ。 Next.js では何も設定せずに CSS Modules がつかえる。
 
 ## おわり
 
-ボイラープレートてきなそれとして用意しておけばいいとは思いましたが、すぐに手順とかかわりそうだなとおもってやめたりしました。
+ボイラープレートてきなそれとして用意しておけばいいとは思ったが、すぐに手順とかかわりそうだなとおもってやめたりした。

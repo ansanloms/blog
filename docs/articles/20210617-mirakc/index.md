@@ -5,15 +5,15 @@ updatedAt: "2026-11-17T00:00:00+09:00"
 
 # Raspberry Pi 4 に mirakc を導入しました
 
-Raspberry Pi 4 (Ubuntu Server 21.04) でテレビを見られるようにしました。
+Raspberry Pi 4 (Ubuntu Server 21.04) でテレビを見られるようにした。
 
 ## 更新履歴
 
-- 2022-09-19: mirakc の最新バージョン `1.1.0-dev.0` に追従しました。
-- 2022-11-03: PLEX PX-W3U4 向けの手順を追記しました。あわせて EPGStation の導入についても追加しました。
-- 2023-12-27: docker を用いた導入方法を追記しました。
-- 2024-07-02: PLEX PX-W3U4 のドライバは <https://github.com/tsukumijima/px4_drv> を用いるように更新しました。
-- 2026-11-17: Raspberry Pi 5 (Ubuntu Server 24.04) で組み直したので、PLEX PX-W3U4 のドライバと docker-tv-recorder の導入手順を更新しました。
+- 2022-09-19: mirakc の最新バージョン `1.1.0-dev.0` に追従した。
+- 2022-11-03: PLEX PX-W3U4 向けの手順を追記した。あわせて EPGStation の導入についても追加した。
+- 2023-12-27: docker を用いた導入方法を追記した。
+- 2024-07-02: PLEX PX-W3U4 のドライバは <https://github.com/tsukumijima/px4_drv> を用いるように更新した。
+- 2026-11-17: Raspberry Pi 5 (Ubuntu Server 24.04) で組み直したので、PLEX PX-W3U4 のドライバと docker-tv-recorder の導入手順を更新した。
 
 ## 用意したもの
 
@@ -24,11 +24,11 @@ Raspberry Pi 4 (Ubuntu Server 21.04) でテレビを見られるようにしま�
   - [PLEX PX-W3U4](https://www.amazon.co.jp/dp/B01MR4SLB6)
 - IC カードリーダー: [Gemalto IDBridge CT30](https://www.amazon.co.jp/dp/B003XF2JJY)
 
-B-CAS カードは古いテレビから拝借しました。
+B-CAS カードは古いテレビから拝借した。
 
 ## チューナーの設定
 
-TV チューナーのドライバをインストールします。
+TV チューナーのドライバをインストールする。
 
 ### PLEX PX-S1UD
 
@@ -39,23 +39,23 @@ sudo unzip PX-S1UD_driver_Ver.1.0.1.zip
 sudo cp ./PX-S1UD_driver_Ver.1.0.1/x64/amd64/isdbt_rio.inp /lib/firmware/.
 ```
 
-再起動後の Raspberry Pi に PX-Q1UD を接続し、確認します。
+再起動後の Raspberry Pi に PX-Q1UD を接続し、確認する。
 
 ```bash
 dmesg | grep PX-S1UD
 ```
 
-`PX-S1UD Digital TV Tuner` が見えれば OK です。
+`PX-S1UD Digital TV Tuner` が見えれば OK だ。
 
-もしも `dmesg: read kernel buffer failed: Operation not permitted` みたいな表示がされた場合、これは通常ユーザにてアクセスできない設定になっています。
+もしも `dmesg: read kernel buffer failed: Operation not permitted` みたいな表示がされた場合、これは通常ユーザにてアクセスできない設定になっている。
 
-`kernel.dmesg_restrict` を OFF にして `dmesg` を実行できるか確認します。
+`kernel.dmesg_restrict` を OFF にして `dmesg` を実行できるか確認する。
 
 ```bash
 sudo sysctl kernel.dmesg_restrict=0
 ```
 
-問題なく実行できたならば sysctl の設定に追記しておきます。
+問題なく実行できたならば sysctl の設定に追記しておく。
 
 ```bash
 sudo echo "kernel.dmesg_restrict=0" > /etc/sysctl.d/10-local.conf
@@ -64,11 +64,11 @@ sudo /sbin/sysctl --system
 
 ### PLEX PX-Q1UD
 
-基本的には PLEX PX-S1UD と同様です。
+基本的には PLEX PX-S1UD と同様だ。
 
 ### PLEX PX-W3U4
 
-公式より品質が良いと言われる、非公式のドライバ <https://github.com/tsukumijima/px4_drv> を導入します。
+公式より品質が良いと言われる、非公式のドライバ <https://github.com/tsukumijima/px4_drv> を導入する。
 
 ```bash
 sudo apt install dkms linux-headers-$(uname -r)
@@ -76,9 +76,9 @@ wget https://github.com/tsukumijima/px4_drv/releases/download/v0.7.1/px4-drv-dkm
 sudo apt install -y ./px4-drv-dkms_0.7.1_all.deb
 ```
 
-ファームウェアの `it930x-firmware.bin` と udev のルールの `99-px4video.rules` も、パッケージが入れてくれます。
+ファームウェアの `it930x-firmware.bin` と udev のルールの `99-px4video.rules` も、パッケージが入れてくれる。
 
-カーネルモジュールがロードされていることを確認します。
+カーネルモジュールがロードされていることを確認する。
 
 ```bash
 sudo modprobe px4_drv
@@ -89,44 +89,44 @@ sudo apt install build-essential module-assistant
 sudo m-a prepare
 ```
 
-ここで PLEX PX-W3U4 を接続し、デバイスファイルを確認します。
+ここで PLEX PX-W3U4 を接続し、デバイスファイルを確認する。
 
 ```bash
 ls /dev/px4video*
 ```
 
-`/dev/px4video0` / `/dev/px4video1` / `/dev/px4video2` / `/dev/px4video3` を確認できるはずです。
+`/dev/px4video0` / `/dev/px4video1` / `/dev/px4video2` / `/dev/px4video3` を確認できるはずだ。
 
 ## カードリーダーの設定
 
-カードリーダーのスキャンを行う為に `pcsc-tools` をインストールします。
+カードリーダーのスキャンを行う為に `pcsc-tools` をインストールする。
 
 ```bash
 sudo apt install pcscd pcsc-tools
 ```
 
-Raspberry Pi に B-CAS カードを挿入したカードリーダーを接続し、確認します。
+Raspberry Pi に B-CAS カードを挿入したカードリーダーを接続し、確認する。
 
 ```bash
 sudo pcsc_scan
 ```
 
-`Japanese Chijou Digital B-CAS Card (pay TV)` の表記が確認できれば切って大丈夫です。
+`Japanese Chijou Digital B-CAS Card (pay TV)` の表記が確認できれば切って大丈夫だ。
 
-`SCardEstablishContext: Service not available.` と表示された場合は pcscd が起動していないので起動します。
+`SCardEstablishContext: Service not available.` と表示された場合は pcscd が起動していないので起動する。
 
 ```bash
 sudo systemctl enable pcscd
 sudo systemctl start pcscd
 ```
 
-`Unresponsive card` とか表示された場合はカードが認識されていません。カードを抜き差しして再度確認してみてください。
+`Unresponsive card` とか表示された場合はカードが認識されていない。カードを抜き差しして再度確認してみてほしい。
 
 ## 各種アプリケーションの導入(docker を用いた方法)
 
-[docker-tv-recorder](https://github.com/ansanloms/docker-tv-recorder) に mirakc をはじめとした必要なアプリケーションを纏めました。
+[docker-tv-recorder](https://github.com/ansanloms/docker-tv-recorder) に mirakc をはじめとした必要なアプリケーションを纏めた。
 
-あとは [docker を 導入](https://docs.docker.com/engine/install/ubuntu/)して、`docker compose up` するだけです。
+あとは [docker を 導入](https://docs.docker.com/engine/install/ubuntu/) して、`docker compose up` するだけだ。
 
 ```bash
 mkdir -p ~/dev/github.com/ansanloms
@@ -138,9 +138,9 @@ vim .env    # 録画保存先 (RECORDING_DIR) を設定
 docker compose up -d
 ```
 
-ユーザを docker グループに入れているので `sudo` は付けていません。
+ユーザを docker グループに入れているので `sudo` は付けていない。
 
-API にアクセスできるか確認します。
+API にアクセスできるか確認する。
 
 ```bash
 $ curl http://localhost:40772/api/version
@@ -149,13 +149,13 @@ $ curl http://localhost:40772/api/version
 
 ### 自動起動
 
-`compose.yaml` で各コンテナに `restart: unless-stopped` を指定したので、以前のように systemd のサービスとして登録するのはやめました。
+`compose.yaml` で各コンテナに `restart: unless-stopped` を指定したので、以前のように systemd のサービスとして登録するのはやめた。
 
 ## 各種アプリケーションの導入(旧版: docker を用いない方法)
 
 ### libarib25 のインストール
 
-B25 デコード用のライブラリをインストールします。
+B25 デコード用のライブラリをインストールする。
 
 ```bash
 sudo apt install cmake g++ libpcsclite-dev
@@ -169,7 +169,7 @@ sudo make install
 
 ### recdvb のインストール
 
-PLEX PX-S1UD / PX-Q1UD にて利用する録画プログラムです。
+PLEX PX-S1UD / PX-Q1UD にて利用する録画プログラムだ。
 
 ```bash
 sudo apt install automake
@@ -183,7 +183,7 @@ sudo EXTRA_SID=1 make
 sudo make install
 ```
 
-録画できることを確認します。
+録画できることを確認する。
 
 ```bash
 recdvbchksig --dev 0 27
@@ -194,9 +194,9 @@ recdvb --b25 --strip --dev 0 27 3 /mnt/media/test.m2ts
 
 ### recpt1
 
-PLEX PX-W3U4 にて利用する録画プログラムです。
+PLEX PX-W3U4 にて利用する録画プログラムだ。
 
-recdvb はデバイスファイルの名称で指定できない為利用できません。
+recdvb はデバイスファイルの名称で指定できない為利用できない。
 
 ```bash
 cd /usr/local/src/
@@ -208,7 +208,7 @@ sudo make
 sudo make install
 ```
 
-録画できることを確認します。
+録画できることを確認する。
 
 ```bash
 # 27 物理チャンネルを 3 秒録画し /mnt/media/test.ts に出力。
@@ -217,9 +217,9 @@ recpt1 --b25 --strip 27 3 /mnt/media/test.ts
 
 ### mirakc のインストール
 
-[mirakc](https://mirakc.github.io/dekiru-mirakc/) をインストールします。公式には docker でのインストールを推奨していますがいろいろあって自前でビルドします。
+[mirakc](https://mirakc.github.io/dekiru-mirakc/) をインストールする。公式には docker でのインストールを推奨しているがいろいろあって自前でビルドする。
 
-先に [mirakc-arib](https://github.com/mirakc/mirakc-arib) をインストールします。
+先に [mirakc-arib](https://github.com/mirakc/mirakc-arib) をインストールする。
 
 ```bash
 sudo apt install autoconf ninja-build pkg-config libtool
@@ -232,14 +232,14 @@ sudo ninja -C build
 sudo cp ./build/bin/mirakc-arib /usr/local/bin/.
 ```
 
-mirakc をインストールする為に先ずは [Rust](https://www.rust-lang.org/) をインストールします。
+mirakc をインストールする為に先ずは [Rust](https://www.rust-lang.org/) をインストールする。
 
 ```bash
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 source $HOME/.cargo/env
 ```
 
-続いて mirakc をインストールします。
+続いて mirakc をインストールする。
 
 ```bash
 sudo apt install libfuse-dev
@@ -252,7 +252,7 @@ sudo cp ./target/release/mirakc /usr/local/bin/.
 sudo cp ./target/release/mirakc-timeshift-fs /usr/local/bin/.
 ```
 
-設定ファイル `/etc/mirakc/config.yml` を用意します。
+設定ファイル `/etc/mirakc/config.yml` を用意する。
 
 ```bash
 sudo mkdir -p /etc/mirakc
@@ -345,7 +345,7 @@ epg:
   cache-dir: /var/lib/mirakc/epg
 ```
 
-mirakc の起動に `strings.yml` および `mirakurun.openapi.json` が必要なので、これをオフィシャルの [Docker image](https://hub.docker.com/r/mirakc/mirakc) より取得します。
+mirakc の起動に `strings.yml` および `mirakurun.openapi.json` が必要なので、これをオフィシャルの [Docker image](https://hub.docker.com/r/mirakc/mirakc) より取得する。
 
 ```bash
 sudo apt install docker.io
@@ -354,23 +354,23 @@ sudo docker cp [CONTAINER ID]:/etc/mirakc/strings.yml /etc/mirakc/strings.yml
 sudo docker cp [CONTAINER ID]:/etc/mirakurun.openapi.json /etc/mirakc/mirakurun.openapi.json
 ```
 
-起動してみます。
+起動してみる。
 
 ```bash
 sudo mirakc -c /etc/mirakc/config.yml
 ```
 
-別途ターミナル上で API にアクセスできるか確認します。
+別途ターミナル上で API にアクセスできるか確認する。
 
 ```bash
 curl http://localhost:40772/api/version
 ```
 
-`{"current":"1.1.0-dev.0","latest":"1.1.0-dev.0"}` みたいな出力がされれば問題ないです。
+`{"current":"1.1.0-dev.0","latest":"1.1.0-dev.0"}` みたいな出力がされれば問題ない。
 
 ### mirakc をサービスに登録する
 
-systemd の設定ファイル `/etc/systemd/system/mirakc.service` を用意します。
+systemd の設定ファイル `/etc/systemd/system/mirakc.service` を用意する。
 
 ```bash
 sudo vim /etc/systemd/system/mirakc.service
@@ -389,7 +389,7 @@ Type = simple
 WantedBy = multi-user.target
 ```
 
-有効にし、起動してみます。
+有効にし、起動してみる。
 
 ```bash
 sudo systemctl enable mirakc
@@ -398,19 +398,19 @@ sudo systemctl start mirakc
 
 ### EPGStation のインストール
 
-PLEX PX-Q1UD や PX-W3U4 なら複数チャンネル利用できるので、視聴しつつ別番組を録画するなんてこともできます。
+PLEX PX-Q1UD や PX-W3U4 なら複数チャンネル利用できるので、視聴しつつ別番組を録画するなんてこともできる。
 
-なので録画管理ソフトの EPGStation を導入します。
+なので録画管理ソフトの EPGStation を導入する。
 
 #### インストール
 
-[公式のセットアップ手順](https://github.com/l3tnun/EPGStation/blob/master/doc/linux-setup.md)に則ってインストールしていきます。
+[公式のセットアップ手順](https://github.com/l3tnun/EPGStation/blob/master/doc/linux-setup.md) に則ってインストールしていく。
 
-ちなみに今回は `/usr/local/src/EPGStation` にインストールしています。
+ちなみに今回は `/usr/local/src/EPGStation` にインストールしている。
 
-この手順では自動起動に pm2 を利用していますが、ここは systemd に変えます。
+この手順では自動起動に pm2 を利用しているが、ここは systemd に変える。
 
-systemd の設定ファイル `/etc/systemd/system/epg-station.service` を用意します。
+systemd の設定ファイル `/etc/systemd/system/epg-station.service` を用意する。
 
 ```bash
 sudo vim /etc/systemd/system/epg-station.service
@@ -429,7 +429,7 @@ Type = simple
 WantedBy = multi-user.target
 ```
 
-有効にし、起動してみます。
+有効にし、起動してみる。
 
 ```bash
 sudo systemctl enable epg-station
@@ -438,7 +438,7 @@ sudo systemctl start epg-station
 
 ## おわり
 
-あとはホスト側に [TVTest](https://github.com/DBCTRADO/TVTest) + [BonDriver_mirakc](https://github.com/epgdatacapbon/BonDriver_mirakc) (Windows) や [MirakTest](https://github.com/ci7lus/MirakTest) (Windows / macOS) 等のクライアントアプリを導入します。
+あとはホスト側に [TVTest](https://github.com/DBCTRADO/TVTest) + [BonDriver_mirakc](https://github.com/epgdatacapbon/BonDriver_mirakc) (Windows) や [MirakTest](https://github.com/ci7lus/MirakTest) (Windows / macOS) 等のクライアントアプリを導入する。
 
 ## 参考にしたドキュメント
 

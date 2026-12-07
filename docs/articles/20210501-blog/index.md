@@ -4,25 +4,25 @@ createdAt: "2021-05-01T00:00:00+09:00"
 
 # ブログをつくりました
 
-このブログをつくったときの話です。
+このブログをつくったときの話だ。
 
 ## やりたかったこと
 
 - markdown でかいていきたい
-  - 他のシステムに移行するとき、簡単に剥がせるようにしたいです。
-  - 第三のサービス上(マイクロ CMS 等)で記事は管理したくないです。
+  - 他のシステムに移行するとき、簡単に剥がせるようにしたい。
+  - 第三のサービス上(マイクロ CMS 等)で記事は管理したくない。
 - デプロイ先は GitHub Pages にしたい
-  - SSG(Static Site Generator)をつかうことになります。
+  - SSG(Static Site Generator)をつかうことになる。
 
 ## 環境構築
 
-[この記事](../20210430-nextjs/index.md)を参照してください。
+[この記事](../20210430-nextjs/index.md) を参照してほしい。
 
 ## ブログ記事を表示するとこ
 
-ブログ記事はリポジトリ内に markdown を配置してそこへ記述することにしました。
+ブログ記事はリポジトリ内に markdown を配置してそこへ記述することにした。
 
-markdown の読み込みは [gray-matter](https://github.com/jonschlinkert/gray-matter) を使用しました。ビルド時に全部の記事をよみこむかんじになっちゃいましたが SSG なんでどうせ全記事を見るのは必至だしいいかなっておもったりしました。
+markdown の読み込みは [gray-matter](https://github.com/jonschlinkert/gray-matter) を使用した。ビルド時に全部の記事をよみこむかんじになっちゃったが SSG なんでどうせ全記事を見るのは必至だしいいかなっておもったりした。
 
 ```typescript
 import util from "util";
@@ -64,7 +64,7 @@ export const getPosts = async (): Promise<
 };
 ```
 
-markdown を HTML として出力する処理は [react-markdown](https://github.com/remarkjs/react-markdown) を使用しました。タグ単位でをコンポーネントを操作できてべんりでした。
+markdown を HTML として出力する処理は [react-markdown](https://github.com/remarkjs/react-markdown) を使用した。タグ単位でをコンポーネントを操作できてべんりだった。
 
 ```typescript
 import React from "react";
@@ -92,10 +92,10 @@ const Markdown: React.FC<{
 
 ### それいがい
 
-webpack の `require.context` でうなったりしました。 webpack のきもちを理解しないといけないとおもいました。
+webpack の `require.context` でうなったりした。 webpack のきもちを理解しないといけないとおもった。
 
-Atomic Desigin を基にしてコンポーネントをつくったりしましたがよくわかっていなかったりしました。
+Atomic Desigin を基にしてコンポーネントをつくったりしたがよくわかっていなかったりした。
 
 ## おわり
 
-たのしかったです。
+たのしかった。

@@ -4,23 +4,23 @@ createdAt: "2022-10-01T02:00:00+09:00"
 
 # Google Home から自前のスマートリモコンを操作しました - 03. インテントの実装
 
-[このまえ](../20221001-google-smart-home-02/index.md)からの続きです。
+[このまえ](../20221001-google-smart-home-02/index.md) からの続きだ。
 
 ## デバイスとトレイト
 
 <https://developers.google.com/assistant/smarthome/concepts/devices-traits>
 
-Smart Home Action では予め操作できる家電の種別が決定しており、それがデバイスになります。
+Smart Home Action では予め操作できる家電の種別が決定しており、それがデバイスになる。
 
-各デバイスでは操作できる内容があります。それがトレイトです。
+各デバイスでは操作できる内容がある。それがトレイトだ。
 
 ## インテントとフルフィルメント
 
 <https://developers.google.com/assistant/smarthome/concepts/intents>
 
-Smart Home Action と Google Assistant ないしは Home アプリとのやりとりをするインテント、要は API エンドポイントを構築します。
+Smart Home Action と Google Assistant ないしは Home アプリとのやりとりをするインテント、要は API エンドポイントを構築する。
 
-インテント上にフルフィルメント、つまり各種の処理定義を記述していきます。
+インテント上にフルフィルメント、つまり各種の処理定義を記述していく。
 
 | フルフィルメント                                                                                           | 概要                                                                     |
 | :--------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------- |
@@ -29,25 +29,25 @@ Smart Home Action と Google Assistant ないしは Home アプリとのやり�
 | [action.devices.EXECUTE](https://developers.google.com/assistant/smarthome/concepts/intents#execute)       | デバイスの操作。                                                         |
 | [action.devices.DISCONNECT](https://developers.google.com/assistant/smarthome/concepts/intents#disconnect) | スマートホームアプリの解除。                                             |
 
-HTTP METHOD でいうなら、 SYNC: PUT / QUERY: GET / EXECUTE: POST / DISCONNECT: DELETE ってところでしょうか。知らんけど。
+HTTP METHOD でいうなら、 SYNC: PUT / QUERY: GET / EXECUTE: POST / DISCONNECT: DELETE ってところだろうか。知らんけど。
 
 ## インテントの実装
 
 <https://developers.google.com/assistant/smarthome/develop/process-intents>
 
-実際に functions 上へ実装していきます。
+実際に functions 上へ実装していく。
 
 > 以降の実装はこうもうろもろと「とりあえず」的なアレです。
 
 ### Actions on Google ライブラリのインストール
 
-インテントとフルフィルメントは所謂 REST API ですが、これらの実装を簡素化できるライブラリがあるので導入します。
+インテントとフルフィルメントは所謂 REST API だが、これらの実装を簡素化できるライブラリがあるので導入する。
 
 ```bash
 npm i actions-on-google
 ```
 
-どうもライブラリ内の型定義に問題があるようでビルドできないので、 `tsconfig.json` を次の通り更新します。
+どうもライブラリ内の型定義に問題があるようでビルドできないので、 `tsconfig.json` を次の通り更新する。
 
 ```diff:functions/tsconfig.json
      "outDir": "lib",
@@ -63,7 +63,7 @@ npm i actions-on-google
 
 ### インテントの定義
 
-functions の `/fulfillment` をインテントとします。
+functions の `/fulfillment` をインテントとする。
 
 ```typescript:functions/src/index.ts
 import { smarthome } from "actions-on-google";
@@ -75,11 +75,11 @@ export const fulfillment = functions.region(region).https.onRequest(app);
 
 ### 操作するデバイスの定義
 
-今回は天井照明を操作しようとおもいます。
+今回は天井照明を操作しようとおもう。
 
-該当するデバイスは [LIGHT](https://developers.google.com/assistant/smarthome/guides/light) になります。
+該当するデバイスは [LIGHT](https://developers.google.com/assistant/smarthome/guides/light) になる。
 
-LIGHT には以下トレイトが定義されています。
+LIGHT には以下トレイトが定義されている。
 
 | トレイト                                                                                                    | 実装必須 | 概要                            |
 | :---------------------------------------------------------------------------------------------------------- | :------: | :------------------------------ |
@@ -87,7 +87,7 @@ LIGHT には以下トレイトが定義されています。
 | [action.devices.traits.ColorSetting](https://developers.google.com/assistant/smarthome/traits/colorsetting) |          | ライトの色見を調整する。        |
 | [action.devices.traits.Brightness](https://developers.google.com/assistant/smarthome/traits/brightness)     |          | ライトの明るさを調整する。      |
 
-`functions/src/configs/devices.ts` あたりに定義しておきます。
+`functions/src/configs/devices.ts` あたりに定義しておく。
 
 ```typescript:functions/src/configs/devices.ts
 import type { SmartHomeV1SyncDevices } from "actions-on-google";
@@ -112,35 +112,35 @@ export const CeilingLight: SmartHomeV1SyncDevices = {
 
 定義内容は <https://developers.google.com/assistant/smarthome/reference/rest/v1/devices/sync#device> を参照ください。
 
-今回は照明の ON / OFF のみできるようにします。
+今回は照明の ON / OFF のみできるようにする。
 
-`willReportState` は後述する HomeGraph API 上からデバイスを操作する際に必要な設定です。 `true` にしておきます。
+`willReportState` は後述する HomeGraph API 上からデバイスを操作する際に必要な設定だ。 `true` にしておく。
 
-`otherDeviceIds` はかなり後述にあるローカルフルフィルメントで必要な値です。とりあえず `id` と同一値を設定しておきます。
+`otherDeviceIds` はかなり後述にあるローカルフルフィルメントで必要な値だ。とりあえず `id` と同一値を設定しておく。
 
 ### ユーザの認証処理
 
 <https://developers.google.com/assistant/smarthome/develop/process-intents#user-id>
 
-インテントへのリクエストヘッダ `Authorization` に、予め用意した OAuth 2.0 サーバ(今回は Auth0)から提供される Bearer トークンがあるはずです。
+インテントへのリクエストヘッダ `Authorization` に、予め用意した OAuth 2.0 サーバ(今回は Auth0)から提供される Bearer トークンがあるはずだ。
 
-これを基に操作するユーザを判定します。 Auth0 の認証クライントを用意します。
+これを基に操作するユーザを判定する。 Auth0 の認証クライントを用意する。
 
-認証情報は `.env` に記述します。なので [dotenv](https://www.npmjs.com/package/dotenv) も導入します。
+認証情報は `.env` に記述する。なので [dotenv](https://www.npmjs.com/package/dotenv) も導入する。
 
 ```bash
 npm i auth0 dotenv
 npm i -D @types/auth0
 ```
 
-`.env` に認証関連の情報を定義しておきます。
+`.env` に認証関連の情報を定義しておく。
 
 ```bash:functions/.env
 AUTH0_DOMAIN="[AUTH0_DOMAIN]"
 AUTH0_CLIENT_ID="[AUTH0_CLIENT_ID]"
 ```
 
-リクエストヘッダの Authorization よりユーザ ID を特定します。今回は openid をユーザ ID とします。
+リクエストヘッダの Authorization よりユーザ ID を特定する。今回は openid をユーザ ID とする。
 
 ```typescript:functions/src/index.ts
 import * as dotenv from "dotenv";
@@ -179,9 +179,9 @@ const getAgentUserId = async (
 
 ### 各種フルフィルメントの実装(とりあえず)
 
-一旦スマートホームアプリと HOME アプリを連携するところまでみたいので、とりあえずフルフィルメントを実装します。
+一旦スマートホームアプリと HOME アプリを連携するところまでみたいので、とりあえずフルフィルメントを実装する。
 
-認証するだけなら SYNC のみあればいいと思いますが、まぁ全部書いておきます。
+認証するだけなら SYNC のみあればいいと思うが、まぁ全部書いておく。
 
 ```typescript:functions/src/index.ts
 app.onSync(async (body, headers) => {
@@ -248,4 +248,4 @@ app.onDisconnect(() => {
 
 ## つづく
 
-次回は作成したスマートホームアプリを自身の Home デバイスに追加します。
+次回は作成したスマートホームアプリを自身の Home デバイスに追加する。

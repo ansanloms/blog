@@ -5,26 +5,26 @@ updatedAt: "2026-11-17T00:00:00+09:00"
 
 # Raspberry Pi 上に RAID 1 構成を組みました
 
-[このまえ](../20210504-raspberry-pi-nas-hdd/index.md)構築した NAS の HDD を RAID 1 構成のものに変えます。
+[このまえ](../20210504-raspberry-pi-nas-hdd/index.md) 構築した NAS の HDD を RAID 1 構成のものに変える。
 
 ## 更新履歴
 
-- 2026-11-17: Raspberry Pi 5 (Ubuntu Server 24.04) に OS を入れ直したので、[既存の RAID 1 を組み直す手順](#os-を入れ直したとき)を追記しました。
+- 2026-11-17: Raspberry Pi 5 (Ubuntu Server 24.04) に OS を入れ直したので、[既存の RAID 1 を組み直す手順](#os-を入れ直したとき) を追記した。
 
 ## 用意したもの
 
 - [Yottamaster HDD ケース FS2RU3](https://www.amazon.co.jp/gp/product/B084LFM8G7)
 - [WD Blue 3.5インチ HDD 8TB WD80EAZZ](https://www.amazon.co.jp/dp/B09LH9XLB9)
 
-購入した HDD ケースはハードウェア RAID をサポートしていますが、自前で Raspberry Pi (Ubuntu) 上にソフトウェア RAID を構成します。
+購入した HDD ケースはハードウェア RAID をサポートしているが、自前で Raspberry Pi (Ubuntu) 上にソフトウェア RAID を構成する。
 
 ## 実施内容
 
 ### Raspberry Pi に HDD を接続する
 
-HDD ケースに HDD 入れて Raspberry Pi に繋ぎます。
+HDD ケースに HDD 入れて Raspberry Pi に繋ぐ。
 
-`lsblk` で確認してみます。 `/dev/sdb` と `/dev/sdc` で 2 台認識しています。
+`lsblk` で確認してみる。 `/dev/sdb` と `/dev/sdc` で 2 台認識している。
 
 ```bash
 $ lsblk
@@ -36,7 +36,7 @@ sdc      8:32   0   7.3T  0 disk
 
 ### HDD を準備する
 
-`fdisk -l` で HDD の状況を確認します。
+`fdisk -l` で HDD の状況を確認する。
 
 ```bash
 $ sudo fdisk -l /dev/sdb
@@ -68,7 +68,7 @@ Device     Start         End     Sectors  Size Type
 /dev/sdc1   2048 15627976670 15627974623  7.3T Linux filesystem
 ```
 
-両方とも既にパーティションが切られているので初期化します。
+両方とも既にパーティションが切られているので初期化する。
 
 ```bash
 $ sudo fdisk /dev/sdb
@@ -110,7 +110,7 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-確認してみます。
+確認してみる。
 
 ```bash
 $ sudo fdisk -l /dev/sdb
@@ -134,9 +134,9 @@ Disklabel type: gpt
 Disk identifier: 9A7054DA-C107-4FDA-B2A4-6247D4C540C1
 ```
 
-既に GPT なんで、このままいきます。
+既に GPT なんで、このままいく。
 
-`fdisk` をつかってパーティションを作成します。
+`fdisk` をつかってパーティションを作成する。
 
 ```bash
 $ sudo fdisk /dev/sdb
@@ -206,15 +206,15 @@ Device     Start         End     Sectors  Size Type
 
 ### mdadm で RAID 1 構成
 
-`/dev/sdb1` と `/dev/sdc1` にて RAID 1 として組みます。
+`/dev/sdb1` と `/dev/sdc1` にて RAID 1 として組む。
 
-RAID アレイを `/dev/md0` に割り当てます。
+RAID アレイを `/dev/md0` に割り当てる。
 
 ```bash
 sudo mdadm --create /dev/md0 --level=raid1 --raid-devices=2 /dev/sdb1 /dev/sdc1
 ```
 
-確認してみます。
+確認してみる。
 
 ```bash
 $ sudo mdadm --detail /dev/md0
@@ -258,7 +258,7 @@ Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 4096 bytes / 33553920 bytes
 ```
 
-問題なさそうなので、 RAID 情報を保存しておきます。
+問題なさそうなので、 RAID 情報を保存しておく。
 
 ```bash
 $ sudo su
@@ -272,7 +272,7 @@ ARRAY /dev/md0 metadata=1.2 name=raspberrypi:0 UUID=7726b25c:ae1b5573:5c8b07a6:b
 
 ### フォーマット
 
-ext4 でフォーマットします。
+ext4 でフォーマットする。
 
 ```bash
 $ sudo mkfs -t ext4 /dev/md0
@@ -290,7 +290,7 @@ Creating journal (262144 blocks): done
 Writing superblocks and filesystem accounting information: done
 ```
 
-確認してみます。
+確認してみる。
 
 ```bash
 $ sudo parted -l
@@ -309,13 +309,13 @@ Number  Start  End     Size    File system  Flags
 
 ### 再起動してみる
 
-ここで再起動後も問題なく RAID 構成が認識するか確認してみます。
+ここで再起動後も問題なく RAID 構成が認識するか確認してみる。
 
 ```bash
 $ sudo reboot
 ```
 
-再起動後に確認してみます。
+再起動後に確認してみる。
 
 ```bash
 $ sudo fdisk -l /dev/md0
@@ -342,7 +342,7 @@ Number  Start  End     Size    File system  Flags
  1      0.00B  8001GB  8001GB  ext4
 ```
 
-何故か `/dev/md127` があります。
+何故か `/dev/md127` がある。
 
 ```bash
 $ sudo fdisk -l /dev/md127
@@ -383,32 +383,32 @@ Consistency Policy : bitmap
 ansanloms@raspberrypi:~$
 ```
 
-`/dev/md127` を確認すると想定通りの RAID 構成になっています。
+`/dev/md127` を確認すると想定通りの RAID 構成になっている。
 
-念の為 `/etc/mdadm/mdadm.conf` を確認してみます。
+念の為 `/etc/mdadm/mdadm.conf` を確認してみる。
 
 ```bash
 $ sudo cat /etc/mdadm/mdadm.conf | grep md0
 ARRAY /dev/md0 metadata=1.2 name=raspberrypi:0 UUID=7726b25c:ae1b5573:5c8b07a6:b8cd3d97
 ```
 
-`/dev/md0` の構成になっています。
+`/dev/md0` の構成になっている。
 
-どうも initramfs 上にあるディスク情報が実際のディスク情報と異なる場合、デバイス名は md127 から降順で自動的に振られるとのことです。
+どうも initramfs 上にあるディスク情報が実際のディスク情報と異なる場合、デバイス名は md127 から降順で自動的に振られるとのことだ。
 
-なんで更新します。
+なんで更新する。
 
 ```bash
 $ sudo update-initramfs -u
 ```
 
-再起動します。
+再起動する。
 
 ```bash
 $ sudo reboot
 ```
 
-再起動後に確認してみます。
+再起動後に確認してみる。
 
 ```bash
 $ sudo fdisk -l /dev/md0
@@ -450,11 +450,11 @@ Consistency Policy : bitmap
        1       8       33        1      active sync   /dev/sdc1
 ```
 
-うまくいきました。
+うまくいった。
 
 ### マウントする
 
-`/dev/md0` を `/mnt/media` にマウントします。
+`/dev/md0` を `/mnt/media` にマウントする。
 
 ```bash
 $ sudo mkdir -p /mnt/media
@@ -471,7 +471,7 @@ drwxr-xr-x 3 root root  4096 Nov 19 13:36 ../
 drwx------ 2 root root 16384 Nov 19 13:28 lost+found/
 ```
 
-所有者が root になっているので、自分のユーザに変えます。あわせて実際にファイルが設置できるか確認してみます。
+所有者が root になっているので、自分のユーザに変える。あわせて実際にファイルが設置できるか確認してみる。
 
 ```bash
 $ sudo chown -R ansanloms:ansanloms /mnt/media
@@ -486,7 +486,7 @@ drwx------ 2 ansanloms ansanloms 16384 Nov 19 13:28 lost+found/
 -rw-rw-r-- 1 ansanloms ansanloms     0 Nov 19 13:38 test.txt
 ```
 
-`fstab` に記述します。
+`fstab` に記述する。
 
 ```bash
 $ sudo vim /etc/fstab
@@ -497,7 +497,7 @@ $ sudo vim /etc/fstab
 /dev/md0     /mnt/media    ext4    defaults    0   0
 ```
 
-`fstab` の設定をもってマウントされるか確認します。
+`fstab` の設定をもってマウントされるか確認する。
 
 ```bash
 $ sudo umount /mnt/media
@@ -517,7 +517,7 @@ drwx------ 2 ansanloms ansanloms 16384 Nov 19 13:28 lost+found/
 -rw-rw-r-- 1 ansanloms ansanloms     0 Nov 19 13:38 test.txt
 ```
 
-再起動後にも自動的にマウントされるか確認します。
+再起動後にも自動的にマウントされるか確認する。
 
 ```bash
 $ sudo reboot
@@ -534,11 +534,11 @@ drwx------ 2 ansanloms ansanloms 16384 Nov 19 13:28 lost+found/
 
 ### データ移行
 
-移行元の HDD を繋ぎます。
+移行元の HDD を繋ぐ。
 
-`lsblk` で確認すると `/dev/sdd1` にありました。
+`lsblk` で確認すると `/dev/sdd1` にあった。
 
-マウントします。
+マウントする。
 
 ```bash
 $ sudo mkdir -p /mnt/old_media
@@ -551,13 +551,13 @@ $ nohup rsync -av /mnt/old_media/. /mnt/media/. &
 
 ## OS を入れ直したとき
 
-Raspberry Pi 5 に Ubuntu Server 24.04 を入れ直したときの手順です。RAID 1 の構成情報は各 HDD に書かれているので、作り直さずにそのまま使えます。
+Raspberry Pi 5 に Ubuntu Server 24.04 を入れ直したときの手順だ。RAID 1 の構成情報は各 HDD に書かれているので、作り直さずにそのまま使える。
 
-`mdadm --create` や `mkfs` を実行するとデータが消えるので、ここでは実行しません。
+`mdadm --create` や `mkfs` を実行するとデータが消えるので、ここでは実行しない。
 
 ### HDD を接続する
 
-Ubuntu Server 24.04 には mdadm が最初から入っています。HDD を繋ぐと自動で RAID アレイが組み立てられました。
+Ubuntu Server 24.04 には mdadm が最初から入っている。HDD を繋ぐと自動で RAID アレイが組み立てられた。
 
 ```bash
 $ cat /proc/mdstat
@@ -569,11 +569,11 @@ md127 : active (auto-read-only) raid1 sda1[0] sdb1[1]
 unused devices: <none>
 ```
 
-デバイス名は `/dev/md127` になりました。`auto-read-only` は最初に書き込んだ時点で外れます。
+デバイス名は `/dev/md127` になった。`auto-read-only` は最初に書き込んだ時点で外れる。
 
 ### RAID 情報を保存する
 
-RAID 情報を `/etc/mdadm/mdadm.conf` に追記し、initramfs を更新します。
+RAID 情報を `/etc/mdadm/mdadm.conf` に追記し、initramfs を更新する。
 
 ```bash
 $ sudo mdadm --examine --scan | sudo tee -a /etc/mdadm/mdadm.conf
@@ -584,7 +584,7 @@ $ sudo update-initramfs -u
 
 ### マウントする
 
-デバイス名が変わっても困らないように、`fstab` にはファイルシステムの UUID で書きます。UUID は `lsblk -o NAME,FSTYPE,UUID` で確認できます。
+デバイス名が変わっても困らないように、`fstab` にはファイルシステムの UUID で書く。UUID は `lsblk -o NAME,FSTYPE,UUID` で確認できる。
 
 ```bash
 $ sudo vim /etc/fstab
@@ -595,9 +595,9 @@ $ sudo vim /etc/fstab
 UUID=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx /mnt/media ext4 defaults,nofail 0 2
 ```
 
-`nofail` を付けておくと、HDD が繋がっていないときも起動が止まりません。Raspberry Pi は画面を繋がずに使っているので、起動が止まると SSH で入れなくなります。
+`nofail` を付けておくと、HDD が繋がっていないときも起動が止まらない。Raspberry Pi は画面を繋がずに使っているので、起動が止まると SSH で入れなくなる。
 
-マウントして確認します。
+マウントして確認する。
 
 ```bash
 $ sudo mkdir -p /mnt/media
@@ -609,6 +609,6 @@ TARGET     SOURCE     FSTYPE OPTIONS
 /mnt/media /dev/md127 ext4   rw,relatime,stripe=8191
 ```
 
-以前のデータがそのまま見えれば完了です。
+以前のデータがそのまま見えれば完了だ。
 
-再起動すると、デバイス名は `mdadm.conf` のとおり `/dev/md0` になりました。`fstab` は UUID で書いているので、デバイス名が変わってもそのままマウントされます。
+再起動すると、デバイス名は `mdadm.conf` のとおり `/dev/md0` になった。`fstab` は UUID で書いているので、デバイス名が変わってもそのままマウントされる。

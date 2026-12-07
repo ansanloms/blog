@@ -15,23 +15,23 @@ createdAt: "2025-05-25T22:00:00+09:00"
 
 ## 開発環境
 
-Windows 11 / WSL 2 (Ubuntu) で実施します。
+Windows 11 / WSL 2 (Ubuntu) で実施する。
 
 ### PlatformIO Core CLI
 
 <https://platformio.org/install/cli>
 
-`pio` で CoreS3 にファームウェアをアップロードします。
+`pio` で CoreS3 にファームウェアをアップロードする。
 
-今回は Nix / home-manager でインストールしてます。
+今回は Nix / home-manager でインストールしてる。
 
 ### usbipd-win
 
 <https://learn.microsoft.com/ja-jp/windows/wsl/connect-usb>
 
-WSL 2 上で USB デバイスを接続する為のツールです。
+WSL 2 上で USB デバイスを接続する為のツールだ。
 
-Windows 側に winget をつかってインストールします。
+Windows 側に winget をつかってインストールする。
 
 ```powershell
 winget install usbipd
@@ -41,7 +41,7 @@ winget install usbipd
 
 ### CoreS3 を WSL 2 に接続する
 
-usbipd で USB を WSL 2 にアタッチします。
+usbipd で USB を WSL 2 にアタッチする。
 
 ```bash
 usbipd.exe list                           # CoreS3 の BUSID を確認
@@ -57,7 +57,7 @@ BUSID  VID:PID    DEVICE                                                        
 5-3    303a:1001  USB シリアル デバイス (COM3), USB JTAG/serial debug unit      Not shared
 ```
 
-今回は BUSID は `5-3` でした。
+今回は BUSID は `5-3` だった。
 
 ```bash
 > sudo.exe usbipd.exe bind --busid 5-3
@@ -72,19 +72,19 @@ BUSID  VID:PID    DEVICE                                                        
 /dev/ttyACM0
 ```
 
-`/dev/ttyACM0` にアタッチできました。
+`/dev/ttyACM0` にアタッチできた。
 
 ### CoreS3 にテスト用のファームウェアを書き込む
 
-今回は [mongonta0716/stack-chan-tester](https://github.com/mongonta0716/stack-chan-tester) を使わせてもらいます。
+今回は [mongonta0716/stack-chan-tester](https://github.com/mongonta0716/stack-chan-tester) を使わせてもらう。
 
-任意の場所に clone しビルドします。
+任意の場所に clone しビルドする。
 
 ```bash
 pio run -e m5stack-cores3
 ```
 
-書き込みします。
+書き込みする。
 
 ```bash
 pio run -e m5stack-cores3 -t upload --upload-port /dev/ttyACM0
@@ -92,15 +92,15 @@ pio run -e m5stack-cores3 -t upload --upload-port /dev/ttyACM0
 
 > [!INFO]
 >
-> もしも書き込みできない場合は、リセットボタンを 3 秒間押し続けて、ダウンロードモード(緑の LED が点滅している状態)にしてから書き込みます。
+> もしも書き込みできない場合は、リセットボタンを 3 秒間押し続けて、ダウンロードモード(緑の LED が点滅している状態)にしてから書き込む。
 
-できました。 CoreS3 にお顔が表示されます。
+できた。 CoreS3 にお顔が表示される。
 
 ![書き込み後](./init-burned.jpg)
 
 ### サーボを動かす
 
-Takao_Base と Servo Kit 180° を接続してサーボを動かします。
+Takao_Base と Servo Kit 180° を接続してサーボを動かす。
 
 1. Grove Cable を使って CoreS3 の Port.A (USB-C 端子の右の赤いとこ)と Takao_Base を接続
 2. Servo Kit 180° のサーボ 2 つを Takao_Base に接続
@@ -111,26 +111,26 @@ Takao_Base と Servo Kit 180° を接続してサーボを動かします。
 
 3. Takao_Base の USB-C に給電
 
-CoreS3 のディスプレイ下部左から A / B / C ボタンとなっています。B ボタン(中央)をタッチするとサーボが動きだします。
+CoreS3 のディスプレイ下部左から A / B / C ボタンとなっている。B ボタン(中央)をタッチするとサーボが動きだす。
 
 ![サーボのテスト](./servo-test.jpg)
 
 ### AI Stack-chan Ex のビルドと書き込み
 
-[ronron-gh/AI_StackChan_Ex](https://github.com/ronron-gh/AI_StackChan_Ex) を使わせてもらいます。
+[ronron-gh/AI_StackChan_Ex](https://github.com/ronron-gh/AI_StackChan_Ex) を使わせてもらう。
 
-任意の場所に clone しビルドします。
+任意の場所に clone しビルドする。
 
 ```bash
 cd ./firmware
 pio run -e m5stack-cores3
 ```
 
-書き込みします。
+書き込みする。
 
 > [!INFO]
 >
-> もしも USB を取り外ししていた場合は、先に `usbipd` のアタッチが必要です。
+> もしも USB を取り外ししていた場合は、先に `usbipd` のアタッチが必要だ。
 
 ```bash
 pio run -e m5stack-cores3 -t upload --upload-port /dev/ttyACM0
@@ -138,13 +138,13 @@ pio run -e m5stack-cores3 -t upload --upload-port /dev/ttyACM0
 
 ### microSD の用意
 
-まずはフォーマットします。
+まずはフォーマットする。
 
 > [!CAUTION]
 >
-> microSD 内のデータは削除されます。
+> microSD 内のデータは削除される。
 
-PowerShell 上で以下を実行します。
+PowerShell 上で以下を実行する。
 
 ```powershell
 # まず microSD のドライブレターを確認。
@@ -154,7 +154,7 @@ Get-Volume
 Format-Volume -DriveLetter D -FileSystem FAT32 -NewFileSystemLabel "STACKCHAN"
 ```
 
-フォーマットできました。
+フォーマットできた。
 
 ```powershell
 > Get-Volume D
@@ -164,7 +164,7 @@ DriveLetter FriendlyName FileSystemType DriveType HealthStatus OperationalStatus
 D           STACKCHAN    FAT32          Removable Healthy      OK                     28.77 GB 28.77 GB
 ```
 
-そしたら `ronron-gh/AI_StackChan_Ex` 配下の `Copy-to-SD` の各種値を書き換えます。
+そしたら `ronron-gh/AI_StackChan_Ex` 配下の `Copy-to-SD` の各種値を書き換える。
 
 ```diff:Copy-to-SD/app/AiStackChanEx/SC_ExConfig.yaml
 --- a/Copy-to-SD/app/AiStackChanEx/SC_ExConfig.yaml
@@ -196,7 +196,7 @@ D           STACKCHAN    FAT32          Removable Healthy      OK               
    type: 0                            # 0:SimpleVox  1:ModuleLLM(KWS)
 ```
 
-今回は OpenAI の TTS / STT(Whisper) をつかいます。
+今回は OpenAI の TTS / STT(Whisper) をつかう。
 
 ```diff:Copy-to-SD/yaml/SC_BasicConfig.yaml
 --- a/Copy-to-SD/yaml/SC_BasicConfig.yaml
@@ -222,7 +222,7 @@ D           STACKCHAN    FAT32          Removable Healthy      OK               
  secret_config_show: true                               # Whether personal information is output to the log or not.
 ```
 
-CoreS3 の Port.A にあわせてサーボピンの番号を変更します。
+CoreS3 の Port.A にあわせてサーボピンの番号を変更する。
 
 ```diff:Copy-to-SD/yaml/SC_SecConfig.yaml
 --- a/Copy-to-SD/yaml/SC_SecConfig.yaml
@@ -245,9 +245,9 @@ CoreS3 の Port.A にあわせてサーボピンの番号を変更します。
 +  tts: "sk-****"       # ApiKey of TextToSpeech Service
 ```
 
-Wi-Fi (2.4 GHz) と OpenAI の API キーを設定します。
+Wi-Fi (2.4 GHz) と OpenAI の API キーを設定する。
 
-これらを microSD に書き込みます。
+これらを microSD に書き込む。
 
 ```powershell
 Copy-Item -Recurse -Force \\wsl$\Ubuntu\path\to\ronron-gh\AI_StackChan_Ex\Copy-to-SD\* D:\
@@ -255,8 +255,8 @@ Copy-Item -Recurse -Force \\wsl$\Ubuntu\path\to\ronron-gh\AI_StackChan_Ex\Copy-t
 
 ### 起動
 
-ついでなのでこのタイミングで M5GO Bottom3 も繋げます。
+ついでなのでこのタイミングで M5GO Bottom3 も繋げる。
 
-起動し、OpenAI TTS / Whisper をつかった音声応答ができれば成功です。よかったですね。
+起動し、OpenAI TTS / Whisper をつかった音声応答ができれば成功だ。よかったね。
 
 ![完成](./completed.jpg)

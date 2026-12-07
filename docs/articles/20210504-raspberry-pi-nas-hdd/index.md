@@ -4,29 +4,29 @@ createdAt: "2021-05-04T00:00:00+09:00"
 
 # Raspberry Pi 4 に NAS を構築しました(HDD の準備)
 
-[先日セットアップした Raspberry Pi 4](../20210503-raspberry-pi/index.md) で NAS をやっていきます。
+[先日セットアップした Raspberry Pi 4](../20210503-raspberry-pi/index.md) で NAS をやっていく。
 
 ## 用意したもの
 
 - Raspberry Pi 4
 
-[先日セットアップした Raspberry Pi 4](../20210503-raspberry-pi/index.md) です。
+[先日セットアップした Raspberry Pi 4](../20210503-raspberry-pi/index.md) だ。
 
 - HDD
 
-おうちにころがっていた [I-O DATA HDCZ-UT8KC](https://www.iodata.jp/product/hdd/hdd/hdcz-utc/) をつかいます。
+おうちにころがっていた [I-O DATA HDCZ-UT8KC](https://www.iodata.jp/product/hdd/hdd/hdcz-utc/) をつかう。
 
-容量は 8 TB です。
+容量は 8 TB だ。
 
 ## 実施内容
 
-Raspberry Pi に HDD をつないでマウントして Samba をいれます。
+Raspberry Pi に HDD をつないでマウントして Samba をいれる。
 
-<p style="color: red;">以降の手順で HDD 内の全データが消えます。</p>
+<p style="color: red;">以降の手順で HDD 内の全データが消える。</p>
 
 ### Raspberry Pi に HDD を接続する
 
-起動中の Raspberry Pi に HDD をつないで `lsblk` で HDD を確認します。
+起動中の Raspberry Pi に HDD をつないで `lsblk` で HDD を確認する。
 
 ```bash
 $ lsblk
@@ -36,9 +36,9 @@ sda           8:0    0  7.3T  0 disk
 └─sda1        8:1    0    2T  0 part
 ```
 
-ありました。
+あった。
 
-`fdisk -l` で HDD の状況を確認します。
+`fdisk -l` で HDD の状況を確認する。
 
 ```bash
 $ sudo fdisk -l /dev/sda
@@ -54,13 +54,13 @@ Device     Boot Start        End    Sectors Size Id Type
 /dev/sda1        2048 4294967295 4294965248   2T  b W95 FAT32
 ```
 
-既にパーティションが存在するのでこれを削除してつくりなおします。
+既にパーティションが存在するのでこれを削除してつくりなおす。
 
-あと `Disklabel type: dos` となっているので [MBR](https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%96%E3%83%BC%E3%83%88%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89) です。 MBR だと 2 TB 以上のパーティションを作成できないので [GPT](https://ja.wikipedia.org/wiki/GUID%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB) に変えます。
+あと `Disklabel type: dos` となっているので [MBR](https://ja.wikipedia.org/wiki/%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%96%E3%83%BC%E3%83%88%E3%83%AC%E3%82%B3%E3%83%BC%E3%83%89) だ。 MBR だと 2 TB 以上のパーティションを作成できないので [GPT](https://ja.wikipedia.org/wiki/GUID%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB) に変える。
 
 ### 既に存在するパーティションを削除
 
-先ずはパーティションを削除します。
+先ずはパーティションを削除する。
 
 ```bash
 $ sudo fdisk /dev/sda
@@ -83,10 +83,10 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-1. パーティションを削除します。パーティションが複数存在する場合はこの後にどのパーティションを削除するか尋ねられます。今回は 1 つしかパーティションがなかったのでそのまま削除されました。
-2. 変更を保存して終了します。
+1. パーティションを削除する。パーティションが複数存在する場合はこの後にどのパーティションを削除するか尋ねられる。今回は 1 つしかパーティションがなかったのでそのまま削除された。
+2. 変更を保存して終了する。
 
-確認してみます。
+確認してみる。
 
 ```bash
 $ sudo fdisk -l /dev/sda
@@ -99,11 +99,11 @@ Disklabel type: dos
 Disk identifier: 0x76024314
 ```
 
-消えました。
+消えた。
 
 ### GPT にする
 
-`parted` をつかって GPT にします。
+`parted` をつかって GPT にする。
 
 ```bash
 $ sudo parted /dev/sda
@@ -135,12 +135,12 @@ Number  Start  End  Size  File system  Name  Flags
 Information: You may need to update /etc/fstab.
 ```
 
-1. `print` で念の為現行のディスク情報を確認します。 `Partition Table: msdos` となっているので MBR です。
-2. `mklabel gpt` で GPT に変更します。 **ディスク上の全データが削除される** ので問題なければ `y` とします。すぐおわります。
-3. 再度 `print` でディスク情報を確認します。 `Partition Table: gpt` となっているので GPT です。
-4. `quit` で終了します。
+1. `print` で念の為現行のディスク情報を確認する。 `Partition Table: msdos` となっているので MBR だ。
+2. `mklabel gpt` で GPT に変更する。 **ディスク上の全データが削除される** ので問題なければ `y` とする。すぐおわる。
+3. 再度 `print` でディスク情報を確認する。 `Partition Table: gpt` となっているので GPT だ。
+4. `quit` で終了する。
 
-fdisk でも確認してみます。
+fdisk でも確認してみる。
 
 ```bash
 $ sudo fdisk -l /dev/sda
@@ -153,11 +153,11 @@ Disklabel type: gpt
 Disk identifier: 5647BD4F-A277-459D-9F06-741C66266ACC
 ```
 
-`Disklabel type: gpt` になっています。
+`Disklabel type: gpt` になっている。
 
 ### パーティションを作成
 
-今回は `fdisk` をつかってパーティションを作成します。
+今回は `fdisk` をつかってパーティションを作成する。
 
 ```bash
 $ sudo fdisk /dev/sda
@@ -180,13 +180,13 @@ Calling ioctl() to re-read partition table.
 Syncing disks.
 ```
 
-1. `n` でパーティションを作成します。
-2. パーティション番号を指定します。デフォルトの `1` でいいのでそのまあ Enter を押下します。
-3. 開始位置セクタを指定します。特になにもなければデフォルトでいきます。
-4. 終了位置セクタを指定します。今回は HDD に 1 こしかパーティションきらないつもりなのでそのままデフォルトでいきます。
-5. 保存して終了します。
+1. `n` でパーティションを作成する。
+2. パーティション番号を指定する。デフォルトの `1` でいいのでそのまあ Enter を押下する。
+3. 開始位置セクタを指定する。特になにもなければデフォルトでいく。
+4. 終了位置セクタを指定する。今回は HDD に 1 こしかパーティションきらないつもりなのでそのままデフォルトでいく。
+5. 保存して終了する。
 
-確認してみます。
+確認してみる。
 
 ```bash
 $ sudo fdisk -l /dev/sda
@@ -202,13 +202,13 @@ Device     Start         End     Sectors  Size Type
 /dev/sda1   2048 15628053134 15628051087  7.3T Linux filesystem
 ```
 
-パーティション `sda1` ができています。
+パーティション `sda1` ができている。
 
 ### パーティションのフォーマット
 
-作成したパーティションをフォーマットします。ファイルタイプは Ubuntu 標準の `ext4` にします。
+作成したパーティションをフォーマットする。ファイルタイプは Ubuntu 標準の `ext4` にする。
 
-1 分くらいでおわります。
+1 分くらいでおわる。
 
 ```bash
 $ sudo mkfs -t ext4 /dev/sda1
@@ -226,7 +226,7 @@ Creating journal (262144 blocks): done
 Writing superblocks and filesystem accounting information: done
 ```
 
-確認してみます。
+確認してみる。
 
 ```bash
 $ sudo parted -l
@@ -240,25 +240,25 @@ Number  Start   End     Size    File system  Name  Flags
  1      1049kB  8002GB  8002GB  ext4
 ```
 
-`ext4` になっています。
+`ext4` になっている。
 
 ### マウントする
 
-今回は `/mnt/media` にマウントします。
+今回は `/mnt/media` にマウントする。
 
 ```bash
 sudo mkdir -p /mnt/media
 sudo mount -t ext4 /dev/sda1 /mnt/media
 ```
 
-確認してみます。
+確認してみる。
 
 ```bash
 $ df -h | grep sda1
 /dev/sda1       7.3T   93M  6.9T   1% /mnt/media
 ```
 
-マウントされました。マウント先を確認してみます。
+マウントされた。マウント先を確認してみる。
 
 ```bash
 $ ll /mnt/media
@@ -268,13 +268,13 @@ drwxr-xr-x 3 root root  4096 May  4 21:11 ../
 drwx------ 2 root root 16384 May  4 21:01 lost+found/
 ```
 
-所有者が `root` になっているので、自分のユーザに変えます。
+所有者が `root` になっているので、自分のユーザに変える。
 
 ```bash
 sudo chown -R ansanloms:ansanloms /mnt/media
 ```
 
-実際にファイルが設置できるか確認してみます。
+実際にファイルが設置できるか確認してみる。
 
 ```bash
 $ touch /mnt/media/test.txt
@@ -286,11 +286,11 @@ drwx------ 2 ansanloms ansanloms 16384 May  4 21:01 lost+found/
 -rw-rw-r-- 1 ansanloms ansanloms     0 May  4 21:14 test.txt
 ```
 
-できました。
+できた。
 
 ### fstab に記述する
 
-このままだと再起動するとアンマウントされるので、起動時もマウントされるように `/etc/fstab` に追記します。
+このままだと再起動するとアンマウントされるので、起動時もマウントされるように `/etc/fstab` に追記する。
 
 ```bash
 $ sudo cp -p /etc/fstab /etc/fstab.20210504
@@ -302,19 +302,19 @@ $ sudo vim /etc/fstab
 /dev/sda1     /mnt/media    ext4    defaults    0   0
 ```
 
-fstab の設定でちゃんとマウントされるか確認する為に、一旦アンマウントします。
+fstab の設定でちゃんとマウントされるか確認する為に、一旦アンマウントする。
 
 ```bash
 sudo umount /mnt/media
 ```
 
-アンマウントされたことを確認します。
+アンマウントされたことを確認する。
 
 ```bash
 df -h | grep media
 ```
 
-`mount -a` で fstab の内容からもマウントされます。
+`mount -a` で fstab の内容からもマウントされる。
 
 ```bash
 $ sudo mount -a
@@ -322,9 +322,9 @@ $ df -h | grep media
 /dev/sda1       7.3T   93M  6.9T   1% /mnt/media
 ```
 
-問題なさそうです。
+問題なさそうだ。
 
-再起動してみます。
+再起動してみる。
 
 ```bash
 sudo reboot
@@ -335,8 +335,8 @@ $ df -h | grep media
 /dev/sda1       7.3T   93M  6.9T   1% /mnt/media
 ```
 
-再起動後もちゃんとマウントされていました。よかったですね。
+再起動後もちゃんとマウントされていた。よかったね。
 
 ## ここまで
 
-次回は samba のセットアップをします。
+次回は samba のセットアップをする。
